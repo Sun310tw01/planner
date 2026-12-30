@@ -1,807 +1,2979 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>나만의 코드 & 클라우드 메모장</title>
-
-  <!-- CodeMirror 5 Core CSS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
-  <!-- Themes -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/monokai.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/abcdef.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-ocean.min.css" />
-
+  <title>방학 자기주도 학습 로드맵</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f5f7fb;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --danger: #dc2626;
-      --danger-hover: #b91c1c;
-      --border: #e5e7eb;
+      --bg-cream: #FFFDF7;
+      --ink: #2B3445;
+      --ink-soft: #64748B;
+      --border-soft: #E8EDF5;
+      --pastel-blue: #E6F2FF;
+      --pastel-mint: #E6FBF4;
+      --pastel-yellow: #FFF8DC;
+      --pastel-peach: #FFECE6;
+      --pastel-pink: #FFEAF2;
+      --pastel-purple: #F1ECFF;
+      --card-shadow: 0 8px 0 rgba(43, 52, 69, 0.05), 0 14px 30px rgba(43, 52, 69, 0.06);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
+    html,
     body {
-      background: var(--bg);
-      color: var(--text);
+      margin: 0;
+      padding: 0;
       min-height: 100vh;
-      padding: 24px 16px;
+      font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(#FDE68A 1.1px, transparent 1.1px),
+        radial-gradient(#BFDBFE 1.1px, #FFFDF7 1.1px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10000;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     .container {
-      max-width: 860px;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 72px;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, #E6F2FF 0%, #FFF8DC 52%, #FFECE6 100%);
+      border: 3px solid #FFFFFF;
+      border-radius: 28px;
+      padding: 24px 20px 22px;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 760px) {
+      .hero-top-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #E2E8F0;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(24px, 4.6vw, 36px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      color: #1E293B;
+    }
+
+    .hero-title .accent {
+      color: #2563EB;
+    }
+
+    .hero-sub {
+      margin: 8px 0 0;
+      font-size: 13.8px;
+      color: #475569;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .level-widget {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 14px 16px;
+      text-align: left;
+      box-shadow: 0 4px 14px rgba(43, 52, 69, 0.04);
+    }
+
+    .level-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .level-badge {
+      background: #DBEAFE;
+      color: #1D4ED8;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .level-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #1E293B;
+    }
+
+    .level-meta {
+      font-size: 12px;
+      color: #64748B;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .level-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .level-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3B82F6, #10B981);
+      border-radius: 999px;
+      transition: width 0.45s ease;
+      width: 0%;
+    }
+
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .tab-group {
+      display: inline-flex;
+      background: #FFFFFF;
+      padding: 6px;
+      border-radius: 18px;
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 4px 12px rgba(43, 52, 69, 0.04);
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #64748B;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: #F8FAFC;
+      color: #334155;
+    }
+
+    .tab-btn.active {
+      background: #3B82F6;
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(59, 130, 246, 0.28);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-in {
+      animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatIcon {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .float-icon {
+      display: inline-block;
+      animation: floatIcon 3s ease-in-out infinite;
+    }
+
+    .play-wrap {
+      max-width: 720px;
       margin: 0 auto;
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-      margin-bottom: 20px;
+      background: #FFFFFF;
+      border: 3px solid #E8EDF5;
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      box-shadow: var(--card-shadow);
     }
 
-    h1 {
-      font-size: 1.5rem;
-      margin-bottom: 6px;
+    .start-card {
+      text-align: center;
+      border-color: #FDE68A;
     }
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 20px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .toolbar-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.94rem;
-      color: var(--text);
-      background: #fff;
-    }
-
-    input:focus,
-    select:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .editor-wrapper {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .CodeMirror {
-      height: 240px;
-      font-size: 14px;
-      line-height: 1.55;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    }
-
-    /* Synthwave '84 Theme */
-    .cm-s-synthwave84.CodeMirror {
-      background: #262335;
-      color: #f8f8f2;
-    }
-    .cm-s-synthwave84 .CodeMirror-gutters {
-      background: #241b2f;
-      border-right: 1px solid #495495;
-    }
-    .cm-s-synthwave84 .CodeMirror-linenumber {
-      color: #848bbd;
-    }
-    .cm-s-synthwave84 .CodeMirror-cursor {
-      border-left: 2px solid #ff7edb;
-    }
-    .cm-s-synthwave84 .CodeMirror-selected {
-      background: #463465;
-    }
-    .cm-s-synthwave84 .cm-keyword {
-      color: #f97e72;
-    }
-    .cm-s-synthwave84 .cm-operator {
-      color: #fe4450;
-    }
-    .cm-s-synthwave84 .cm-variable,
-    .cm-s-synthwave84 .cm-variable-2,
-    .cm-s-synthwave84 .cm-def {
-      color: #ff7edb;
-    }
-    .cm-s-synthwave84 .cm-string,
-    .cm-s-synthwave84 .cm-string-2 {
-      color: #ff8b39;
-    }
-    .cm-s-synthwave84 .cm-number,
-    .cm-s-synthwave84 .cm-atom {
-      color: #f97e72;
-    }
-    .cm-s-synthwave84 .cm-comment {
-      color: #848bbd;
-      font-style: italic;
-    }
-    .cm-s-synthwave84 .cm-property,
-    .cm-s-synthwave84 .cm-attribute {
-      color: #36f9f6;
-    }
-    .cm-s-synthwave84 .cm-tag,
-    .cm-s-synthwave84 .cm-qualifier {
-      color: #72f1b8;
-    }
-    .cm-s-synthwave84 .cm-meta,
-    .cm-s-synthwave84 .cm-builtin {
-      color: #fede5d;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    button {
-      border: none;
-      border-radius: 9px;
-      padding: 10px 16px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: #eef2ff;
-      color: var(--primary);
-    }
-
-    .btn-secondary:hover {
-      background: #e0e7ff;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-      padding: 7px 12px;
-      font-size: 0.84rem;
-    }
-
-    .btn-danger:hover {
-      background: var(--danger-hover);
-    }
-
-    .btn-edit {
-      background: #f3f4f6;
-      color: var(--text);
-      padding: 7px 12px;
-      font-size: 0.84rem;
-    }
-
-    .btn-edit:hover {
-      background: #e5e7eb;
-    }
-
-    .status {
-      margin-top: 12px;
-      font-size: 0.88rem;
-      min-height: 20px;
-      color: var(--danger);
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .user-badge {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .user-badge strong {
-      color: var(--text);
-    }
-
-    .memo-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .memo-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      background: #fafafa;
-    }
-
-    .memo-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .start-emoji {
+      font-size: 64px;
       margin-bottom: 10px;
     }
 
-    .memo-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      word-break: break-word;
+    .start-title {
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 800;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
     }
 
-    .badges {
+    .start-desc {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      margin: 0 auto 24px;
+      max-width: 520px;
+    }
+
+    .stat-preview-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 24px 0 0;
+      padding-top: 20px;
+      border-top: 2px dashed #E2E8F0;
+    }
+
+    .stat-preview-chip {
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .btn {
+      border: none;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 13px 20px;
+      font-size: 14.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #4F94FF 0%, #2563EB 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #1D4ED8, 0 10px 20px rgba(37, 99, 235, 0.28);
+      font-size: 16px;
+      padding: 15px 30px;
+    }
+
+    .btn-secondary {
+      background: #F1F5F9;
+      color: #334155;
+      box-shadow: 0 4px 0 #CBD5E1;
+    }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #059669;
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #D97706;
+    }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #A78BFA 0%, #7C3AED 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #5B21B6;
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 12.5px;
+      border-radius: 12px;
+    }
+
+    .progress-header {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #60A5FA 0%, #34D399 55%, #FBBF24 100%);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 0%;
+    }
+
+    .q-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 8px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .q-back-btn {
+      border: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+      color: #64748B;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .q-back-btn:hover {
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    .q-emoji-box {
+      text-align: center;
+      font-size: 54px;
+      margin: 8px 0 12px;
+    }
+
+    .q-title {
+      text-align: center;
+      font-size: clamp(19px, 3.6vw, 24px);
+      font-weight: 800;
+      line-height: 1.4;
+      margin: 0 0 22px;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      background: #F8FAFC;
+      border: 2.5px solid #E2E8F0;
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.04);
+    }
+
+    .choice-btn:hover {
+      transform: translateY(-2px);
+      border-color: #60A5FA;
+      background: #EFF6FF;
+      box-shadow: 0 6px 0 rgba(59, 130, 246, 0.14);
+    }
+
+    .choice-btn:active {
+      transform: translateY(2px);
+    }
+
+    .choice-btn.selected {
+      border-color: #2563EB;
+      background: #DBEAFE;
+    }
+
+    .choice-letter {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .choice-a .choice-letter {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .choice-b .choice-letter {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .choice-c .choice-letter {
+      background: #FFE4E6;
+      color: #BE123C;
+    }
+
+    .choice-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1E293B;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .kbd-tip {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748B;
+      font-weight: 600;
+    }
+
+    .result-card {
+      text-align: center;
+    }
+
+    .result-tier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .result-badge-icon {
+      font-size: 72px;
+      margin: 6px 0;
+    }
+
+    .result-title {
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 900;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .result-score-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 6px 16px;
+      margin-bottom: 10px;
+      font-weight: 900;
+      color: #1E293B;
+    }
+
+    .result-score-num {
+      font-size: 26px;
+      color: #2563EB;
+    }
+
+    .compare-banner {
+      display: inline-block;
+      background: #F1F5F9;
+      border: 1.5px solid #CBD5E1;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .result-desc {
+      max-width: 540px;
+      margin: 0 auto 22px;
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.65;
+      word-break: keep-all;
+      font-weight: 500;
+    }
+
+    .stats-grid {
+      background: #F8FAFC;
+      border: 2px solid #E8EDF5;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: left;
+      display: grid;
+      gap: 13px;
+    }
+
+    .stat-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .stat-bar-bg {
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .weakness-box {
+      background: #F5F3FF;
+      border: 2px solid #DDD6FE;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .weakness-box h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #5B21B6;
+      display: flex;
+      align-items: center;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .badge {
-      font-size: 0.76rem;
+    .weakness-summary {
+      font-size: 13.5px;
+      color: #4C1D95;
+      margin: 0 0 12px;
+      line-height: 1.5;
       font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #e0e7ff;
-      color: #1e40af;
     }
 
-    .badge.theme-badge {
-      background: #e5e7eb;
-      color: #374151;
+    .routine-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
 
-    .memo-highlight-box {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      overflow: hidden;
-      margin-bottom: 10px;
+    @media (max-width: 600px) {
+      .routine-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .memo-highlight-box .CodeMirror {
-      height: auto;
-      max-height: 320px;
+    .routine-day {
+      background: #FFFFFF;
+      border: 1.5px solid #EDE9FE;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #334155;
     }
 
-    .memo-footer {
+    .routine-day strong {
+      color: #6D28D9;
+      margin-right: 4px;
+    }
+
+    .mission-box {
+      background: #FFFDF2;
+      border: 2.5px dashed #FCD34D;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .mission-box-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    .memo-date {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .memo-actions {
+    .mission-box h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: #92400E;
       display: flex;
+      align-items: center;
       gap: 6px;
     }
 
-    .hidden {
+    .mission-progress-pill {
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .mission-item {
+      background: #FFFFFF;
+      border: 1.5px solid #FDE68A;
+      border-radius: 13px;
+      padding: 11px 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .mission-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .mission-item.done {
+      background: #F0FDF4;
+      border-color: #86EFAC;
+    }
+
+    .mission-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: #10B981;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mission-content strong {
+      display: block;
+      font-size: 13.5px;
+      color: #1E293B;
+      margin-bottom: 2px;
+    }
+
+    .mission-item.done .mission-content strong {
+      text-decoration: line-through;
+      color: #15803D;
+    }
+
+    .mission-content span {
+      display: block;
+      font-size: 12.5px;
+      color: #64748B;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .mission-reason {
+      margin-top: 4px;
+      font-size: 11.5px !important;
+      color: #B45309 !important;
+      font-weight: 700;
+    }
+
+    .timer-box {
+      background: #ECFDF5;
+      border: 2px solid #A7F3D0;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .timer-box h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #065F46;
+    }
+
+    .timer-mode-row {
+      display: inline-flex;
+      gap: 6px;
+      background: #FFFFFF;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1.5px solid #A7F3D0;
+      margin-bottom: 10px;
+    }
+
+    .timer-mode-btn {
+      border: none;
+      background: transparent;
+      color: #047857;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .timer-mode-btn.active {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
+    .timer-display {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #064E3B;
+      margin: 4px 0 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    details.summary-details {
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    details.summary-details summary {
+      font-size: 14px;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.summary-details summary::-webkit-details-marker {
       display: none;
     }
 
-    .empty {
+    .summary-list {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #E2E8F0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+      background: #F8FAFC;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .summary-choice-tag {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .summary-gain {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #2563EB;
+    }
+
+    .summary-reason {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      color: #64748B;
+    }
+
+    .summary-card-box {
+      background: linear-gradient(135deg, #EFF6FF 0%, #FFFBEB 100%);
+      border: 2px solid #BFDBFE;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .summary-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .summary-card-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #1E3A8A;
+    }
+
+    .summary-card-pre {
+      margin: 0;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #DBEAFE;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #1E293B;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .roadmap-card {
+      background: #FFFFFF;
+      border: 3px solid #E8EDF5;
+      border-radius: var(--radius-xl);
+      padding: 22px 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .roadmap-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 2px dashed #E2E8F0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+      .stat-preview-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card {
+        padding: 22px 16px;
+      }
+      .result-actions .btn {
+        width: 100%;
+      }
+    }
+
+    .flow-node {
+      border-radius: 20px;
+      border: 2.5px solid #E2E8F0;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .flow-node:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .flow-node.highlight-node {
+      box-shadow: 0 0 0 4px #FDE047, 0 10px 22px rgba(245, 158, 11, 0.16);
+    }
+
+    .flow-node-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .flow-node-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flow-step-tag {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(0, 0, 0, 0.08);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #334155;
+    }
+
+    .flow-node-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #1E293B;
+    }
+
+    .flow-detail-hint {
+      font-size: 11px;
+      font-weight: 800;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .flow-q-text {
+      font-size: 12.5px;
+      color: #475569;
+      margin: 0 0 10px;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    .flow-branches {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .flow-branch {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1.5px solid rgba(15, 23, 42, 0.06);
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: #334155;
+    }
+
+    .flow-branch.picked {
+      background: #FEF9C3;
+      border-color: #EAB308;
+      font-weight: 800;
+      color: #713F12;
+    }
+
+    .branch-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .branch-score {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+
+    .flow-branch.picked .branch-score {
+      background: #FACC15;
+      color: #422006;
+    }
+
+    .roadmap-tiers {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 2px dashed #E2E8F0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .roadmap-tiers {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tier-mini-card {
+      border-radius: 18px;
+      border: 2.5px solid #E2E8F0;
+      padding: 14px 12px;
       text-align: center;
-      color: var(--muted);
-      padding: 24px 0;
-      font-size: 0.92rem;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+
+    .tier-mini-card.active-tier {
+      transform: scale(1.03);
+      border-color: #2563EB;
+      background: #EFF6FF;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+
+    .tier-mini-card .emoji {
+      font-size: 30px;
+    }
+
+    .tier-mini-card .range {
+      font-size: 11px;
+      font-weight: 800;
+      color: #64748B;
+      margin: 4px 0 2px;
+    }
+
+    .tier-mini-card .name {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #1E293B;
+      word-break: keep-all;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9000;
+    }
+
+    .modal-panel {
+      background: #FFFFFF;
+      border: 3px solid #E2E8F0;
+      border-radius: 24px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px 20px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.24);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: #1E293B;
+    }
+
+    .modal-close {
+      border: none;
+      background: #F1F5F9;
+      color: #334155;
+      font-weight: 900;
+      font-size: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .modal-branch-card {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      #confetti-canvas,
+      #toast,
+      .tab-bar,
+      .timer-box,
+      .result-actions,
+      .modal-backdrop {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border-color: #CBD5E1 !important;
+      }
     }
   </style>
 </head>
 <body>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="toast" role="status" aria-live="polite">✅ 완료되었어요!</div>
+
   <div class="container">
-    <!-- 로그인 / 회원가입 화면 -->
-    <div id="auth-section" class="card">
-      <h1>클라우드 코드 메모장</h1>
-      <p class="subtitle">아이디와 비밀번호로 로그인해 코드와 메모를 저장하세요. (비밀번호는 6자 이상)</p>
+    <header class="hero-header">
+      <div class="hero-top-grid">
+        <div>
+          <div class="hero-pill">✨ 중·고등학생 방학 자기점검 보드게임 · 16문항</div>
+          <h1 class="hero-title">방학 <span class="accent">자기주도 학습</span> 로드맵</h1>
+          <p class="hero-sub">
+            계획·실행·집중·자기조절 4대 역량 진단, 오늘의 미션 체크리스트, 25분 타이머,
+            1주일 약점 루틴 처방, 리체크 비교까지 한 곳에서 챙겨보세요!
+          </p>
+        </div>
 
-      <div class="form-group">
-        <label for="username-input">아이디 (영문·숫자)</label>
-        <input type="text" id="username-input" placeholder="예: myid01" autocomplete="username" />
-      </div>
-
-      <div class="form-group">
-        <label for="password-input">비밀번호</label>
-        <input type="password" id="password-input" placeholder="6자 이상 입력" autocomplete="current-password" />
-      </div>
-
-      <div class="btn-row">
-        <button id="login-btn" class="btn-primary" type="button">로그인</button>
-        <button id="signup-btn" class="btn-secondary" type="button">회원가입</button>
-      </div>
-
-      <p id="auth-status" class="status"></p>
-    </div>
-
-    <!-- 메모장 화면 -->
-    <div id="memo-section" class="hidden">
-      <div class="card">
-        <div class="topbar">
-          <div>
-            <h1>내 코드 메모장</h1>
-            <p class="user-badge">로그인 계정: <strong id="current-user-id">-</strong></p>
+        <aside id="level-widget" class="level-widget" aria-label="방학 성장 레벨 현황">
+          <div class="level-head">
+            <span id="level-badge" class="level-badge">Lv.1</span>
+            <span id="level-title" class="level-title">방학 새싹 탐험가</span>
           </div>
-          <button id="logout-btn" class="btn-edit" type="button">로그아웃</button>
+          <div id="level-meta" class="level-meta">누적 XP 0 · 완료 미션 0개</div>
+          <div class="level-bar-bg">
+            <div id="level-bar-fill" class="level-bar-fill"></div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <nav class="tab-bar" aria-label="화면 모드 전환">
+      <div class="tab-group">
+        <button id="tab-play" type="button" class="tab-btn active" onclick="switchMode('play')">
+          <span>🎮</span><span>게임 플레이</span>
+        </button>
+        <button id="tab-map" type="button" class="tab-btn" onclick="switchMode('map')">
+          <span>🗺️</span><span>전체 로드맵 보기</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 1. 게임 플레이 모드 -->
+    <main id="mode-play" class="play-wrap">
+      <!-- 시작 화면 -->
+      <section id="screen-start" class="card start-card animate-in">
+        <div class="start-emoji float-icon">🎯</div>
+        <h2 class="start-title">이번 방학, 나는 스스로 공부하고 있을까?</h2>
+        <p class="start-desc">
+          16개 질문에 솔직하게 답하면 <strong>계획력·실행력·집중력·자기조절력</strong> 능력치와
+          <strong>오늘의 실천 미션 3가지</strong>, <strong>약점 1주일 루틴</strong>, <strong>이전 기록 비교</strong>를 알려드려요!
+        </p>
+        <button type="button" class="btn btn-primary" onclick="startGame()">
+          <span>로드맵 출발하기</span>
+          <span>🚀</span>
+        </button>
+
+        <div class="stat-preview-row">
+          <div class="stat-preview-chip" style="background: var(--pastel-yellow); color: #92400E;">🗓️ 계획력</div>
+          <div class="stat-preview-chip" style="background: var(--pastel-mint); color: #065F46;">✅ 실행력</div>
+          <div class="stat-preview-chip" style="background: var(--pastel-blue); color: #1E40AF;">📚 집중력</div>
+          <div class="stat-preview-chip" style="background: var(--pastel-peach); color: #9A3412;">📱 자기조절력</div>
+        </div>
+      </section>
+
+      <!-- 질문 화면 -->
+      <section id="screen-question" class="hidden">
+        <div class="progress-header">
+          <span id="progress-label">STEP 1 / 16</span>
+          <span id="progress-pct">6%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
         </div>
 
-        <div class="form-group">
-          <label for="memo-title">제목</label>
-          <input type="text" id="memo-title" placeholder="메모 또는 코드 제목을 입력하세요" />
+        <div id="question-card" class="card animate-in">
+          <div class="q-top-bar">
+            <span id="q-badge" class="q-badge">Q1</span>
+            <button id="q-back-btn" type="button" class="q-back-btn" onclick="goBack()">← 이전 질문</button>
+          </div>
+          <div id="q-emoji" class="q-emoji-box float-icon">🗓️</div>
+          <h2 id="q-text" class="q-title">방학 시작 전에 구체적인 공부 계획을 짰나요?</h2>
+          <div id="choices-container" class="choices-list"></div>
+          <div class="kbd-tip">💡 키보드 <strong>1~3</strong> 또는 <strong>A~C</strong>로 선택, <strong>← / → / Backspace</strong> 키로 이동할 수 있어요.</div>
         </div>
+      </section>
 
-        <div class="toolbar-grid">
-          <div>
-            <label for="language-select">언어 (Language)</label>
-            <select id="language-select">
-              <option value="text">text (일반 텍스트)</option>
-              <option value="c">c</option>
-              <option value="cpp">c++</option>
-              <option value="python">python</option>
-              <option value="javascript">javascript</option>
-              <option value="htmlmixed">html</option>
-              <option value="css">css</option>
-              <option value="json">json</option>
-            </select>
+      <!-- 결과 화면 -->
+      <section id="screen-result" class="hidden">
+        <div id="result-card" class="card result-card animate-in">
+          <div id="res-tier-pill" class="result-tier-pill">🎉 최종 결과 분석</div>
+          <div id="res-emoji" class="result-badge-icon float-icon">🏆</div>
+          <h2 id="res-title" class="result-title">최상위 자기주도 마스터</h2>
+          <div class="result-score-box">
+            <span>종합 점수</span>
+            <span id="res-score" class="result-score-num">95</span>
+            <span>/ 100</span>
+          </div>
+          <div id="res-compare" class="compare-banner">첫 번째 방학 진단 기록이에요!</div>
+          <p id="res-desc" class="result-desc"></p>
+
+          <!-- 4가지 스탯 바 -->
+          <div id="res-stats" class="stats-grid"></div>
+
+          <!-- 약점 진단 + 1주일 미니 루틴 -->
+          <div id="res-weakness" class="weakness-box"></div>
+
+          <!-- 맞춤형 실천 미션 3가지 (체크리스트 저장) -->
+          <div class="mission-box">
+            <div class="mission-box-head">
+              <h3><span>🔥</span> 나를 위한 오늘의 실천 미션 3가지</h3>
+              <span id="mission-progress-pill" class="mission-progress-pill">완료 0 / 3</span>
+            </div>
+            <div id="res-missions"></div>
           </div>
 
-          <div>
-            <label for="theme-select">테마 (Theme)</label>
-            <select id="theme-select">
-              <option value="monokai">monokai</option>
-              <option value="synthwave84">synthwave '84</option>
-              <option value="abcdef">abcdef</option>
-              <option value="dracula">dracula</option>
-              <option value="material-ocean">material-ocean</option>
-              <option value="default">default (light)</option>
-            </select>
+          <!-- 25분 집중 / 5분 휴식 포모도로 타이머 -->
+          <div class="timer-box">
+            <h3><span>⏱️</span> 방학 집중 타이머 (뽀모도로)</h3>
+            <div class="timer-mode-row">
+              <button id="timer-mode-focus" type="button" class="timer-mode-btn active" onclick="setTimerMode('focus')">25분 집중</button>
+              <button id="timer-mode-break" type="button" class="timer-mode-btn" onclick="setTimerMode('break')">5분 휴식</button>
+            </div>
+            <div id="timer-display" class="timer-display">25:00</div>
+            <div class="timer-controls">
+              <button id="timer-toggle-btn" type="button" class="btn btn-mint btn-sm" onclick="toggleTimer()">▶ 시작</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="resetTimer()">↺ 초기화</button>
+            </div>
+          </div>
+
+          <!-- 선택 답변 요약 -->
+          <details class="summary-details">
+            <summary>
+              <span>📝 내가 선택한 답변 요약 보기 (16개) · 스탯 기여 &amp; 미션 이유</span>
+              <span style="color:#64748B; font-size:12px;">펼치기 ▾</span>
+            </summary>
+            <div id="res-summary-list" class="summary-list"></div>
+          </details>
+
+          <!-- 요약 카드 -->
+          <div class="summary-card-box">
+            <div class="summary-card-top">
+              <span class="summary-card-title">📌 방학 자기주도 요약 카드</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="printResult()">🖨️ 인쇄/저장</button>
+            </div>
+            <pre id="res-summary-card-text" class="summary-card-pre"></pre>
+          </div>
+
+          <!-- 액션 버튼 -->
+          <div class="result-actions">
+            <button type="button" class="btn btn-mint" onclick="copyResult()">
+              <span>📋</span><span>결과 문구 복사하기</span>
+            </button>
+            <button type="button" class="btn btn-purple" onclick="switchMode('map')">
+              <span>🗺️</span><span>전체 로드맵에서 내 경로 보기</span>
+            </button>
+            <button type="button" class="btn btn-yellow" onclick="restartGame()">
+              <span>🔄</span><span>다시 도전하기</span>
+            </button>
           </div>
         </div>
+      </section>
+    </main>
 
-        <div class="form-group">
-          <label for="memo-editor-container">내용</label>
-          <div id="memo-editor-container" class="editor-wrapper"></div>
+    <!-- 2. 전체 로드맵 보기 모드 -->
+    <section id="mode-map" class="hidden animate-in">
+      <div class="roadmap-card">
+        <div class="roadmap-legend">
+          <div class="legend-items">
+            <span><span class="legend-dot" style="background:#DCFCE7; border:1px solid #22C55E;"></span>A (최상위 습관)</span>
+            <span><span class="legend-dot" style="background:#FEF3C7; border:1px solid #F59E0B;"></span>B (보통/개선 가능)</span>
+            <span><span class="legend-dot" style="background:#FFE4E6; border:1px solid #F43F5E;"></span>C (주의 필요)</span>
+            <span><span class="legend-dot" style="background:#FACC15;"></span>내가 선택한 경로</span>
+          </div>
+          <span id="map-status-note">카드를 클릭하면 상세 정보와 추천 미션을 볼 수 있어요!</span>
         </div>
 
-        <div class="btn-row">
-          <button id="save-memo-btn" class="btn-primary" type="button">메모 저장</button>
-          <button id="cancel-edit-btn" class="btn-edit hidden" type="button">수정 취소</button>
-        </div>
+        <div id="flow-grid" class="flow-grid"></div>
+        <div id="roadmap-tiers" class="roadmap-tiers"></div>
 
-        <p id="memo-status" class="status"></p>
+        <div style="text-align:center; margin-top:22px;">
+          <button type="button" class="btn btn-primary" onclick="switchMode('play')">
+            <span>🎮</span><span>게임 플레이로 이동하기</span>
+          </button>
+        </div>
       </div>
+    </section>
+  </div>
 
-      <div class="card">
-        <h2 style="font-size: 1.15rem; margin-bottom: 14px;">저장된 메모</h2>
-        <div id="memo-list" class="memo-list">
-          <p class="empty">불러오는 중...</p>
-        </div>
+  <!-- 로드맵 상세 모달 -->
+  <div id="roadmap-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">질문 상세</h3>
+        <button type="button" class="modal-close" aria-label="닫기" onclick="closeRoadmapModal()">✕</button>
       </div>
+      <div id="modal-body"></div>
     </div>
   </div>
 
-  <!-- CodeMirror 5 Core & Language Modes -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+  <script>
+    const STORAGE_KEY = 'vacation_self_directed_roadmap_v3';
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      getDocs,
-      doc,
-      updateDoc,
-      deleteDoc,
-      query,
-      orderBy,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDNVs9ySGMrVOWvGdISWMaWxzGSSUil0JQ",
-      authDomain: "memo-81049.firebaseapp.com",
-      projectId: "memo-81049",
-      storageBucket: "memo-81049.firebasestorage.app",
-      messagingSenderId: "299968196487",
-      appId: "1:299968196487:web:912d486312637381592d22"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    const authSection = document.getElementById("auth-section");
-    const memoSection = document.getElementById("memo-section");
-    const usernameInput = document.getElementById("username-input");
-    const passwordInput = document.getElementById("password-input");
-    const loginBtn = document.getElementById("login-btn");
-    const signupBtn = document.getElementById("signup-btn");
-    const logoutBtn = document.getElementById("logout-btn");
-    const authStatus = document.getElementById("auth-status");
-    const currentUserIdEl = document.getElementById("current-user-id");
-
-    const memoTitleInput = document.getElementById("memo-title");
-    const languageSelect = document.getElementById("language-select");
-    const themeSelect = document.getElementById("theme-select");
-    const editorContainer = document.getElementById("memo-editor-container");
-    const saveMemoBtn = document.getElementById("save-memo-btn");
-    const cancelEditBtn = document.getElementById("cancel-edit-btn");
-    const memoStatus = document.getElementById("memo-status");
-    const memoListEl = document.getElementById("memo-list");
-
-    const LANGUAGE_MODE_MAP = {
-      text: "text/plain",
-      c: "text/x-csrc",
-      cpp: "text/x-c++src",
-      python: "python",
-      javascript: "javascript",
-      htmlmixed: "htmlmixed",
-      css: "css",
-      json: { name: "javascript", json: true }
-    };
-
-    const THEME_LABEL_MAP = {
-      monokai: "monokai",
-      synthwave84: "synthwave '84",
-      abcdef: "abcdef",
-      dracula: "dracula",
-      "material-ocean": "material-ocean",
-      default: "default (light)"
-    };
-
-    const editor = CodeMirror(editorContainer, {
-      value: "",
-      mode: LANGUAGE_MODE_MAP[languageSelect.value],
-      theme: themeSelect.value,
-      lineNumbers: true,
-      indentUnit: 4,
-      tabSize: 4,
-      lineWrapping: true
-    });
-
-    function applyEditorSettings() {
-      const lang = languageSelect.value;
-      const theme = themeSelect.value;
-      editor.setOption("mode", LANGUAGE_MODE_MAP[lang] || "text/plain");
-      editor.setOption("theme", theme);
-    }
-
-    languageSelect.addEventListener("change", applyEditorSettings);
-    themeSelect.addEventListener("change", applyEditorSettings);
-
-    let editingMemoId = null;
-
-    function idToEmail(rawId) {
-      const cleaned = rawId.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
-      return `${cleaned}@memo.local`;
-    }
-
-    function extractIdFromEmail(email) {
-      if (!email) return "-";
-      return email.replace(/@memo\.local$/i, "");
-    }
-
-    function setAuthMessage(msg) {
-      authStatus.textContent = msg;
-    }
-
-    function setMemoMessage(msg) {
-      memoStatus.textContent = msg;
-    }
-
-    function resetMemoForm() {
-      editingMemoId = null;
-      memoTitleInput.value = "";
-      languageSelect.value = "text";
-      themeSelect.value = "monokai";
-      applyEditorSettings();
-      editor.setValue("");
-      saveMemoBtn.textContent = "메모 저장";
-      cancelEditBtn.classList.add("hidden");
-    }
-
-    signupBtn.addEventListener("click", async () => {
-      const rawId = usernameInput.value.trim();
-      const password = passwordInput.value;
-
-      if (!rawId) {
-        setAuthMessage("아이디를 입력해 주세요.");
-        return;
-      }
-      if (password.length < 6) {
-        setAuthMessage("비밀번호는 6자 이상이어야 합니다.");
-        return;
-      }
-
-      setAuthMessage("회원가입 처리 중...");
-      try {
-        await createUserWithEmailAndPassword(auth, idToEmail(rawId), password);
-        setAuthMessage("");
-      } catch (err) {
-        if (err.code === "auth/email-already-in-use") {
-          setAuthMessage("이미 사용 중인 아이디입니다.");
-        } else if (err.code === "auth/invalid-email") {
-          setAuthMessage("영문과 숫자로 된 아이디를 입력해 주세요.");
-        } else {
-          setAuthMessage("회원가입 실패: " + err.message);
-        }
-      }
-    });
-
-    loginBtn.addEventListener("click", async () => {
-      const rawId = usernameInput.value.trim();
-      const password = passwordInput.value;
-
-      if (!rawId || !password) {
-        setAuthMessage("아이디와 비밀번호를 모두 입력해 주세요.");
-        return;
-      }
-
-      setAuthMessage("로그인 중...");
-      try {
-        await signInWithEmailAndPassword(auth, idToEmail(rawId), password);
-        setAuthMessage("");
-      } catch (err) {
-        if (err.code === "auth/invalid-credential" || err.code === "auth/user-not-found" || err.code === "auth/wrong-password") {
-          setAuthMessage("아이디 또는 비밀번호가 올바르지 않습니다.");
-        } else {
-          setAuthMessage("로그인 실패: " + err.message);
-        }
-      }
-    });
-
-    logoutBtn.addEventListener("click", async () => {
-      resetMemoForm();
-      await signOut(auth);
-    });
-
-    saveMemoBtn.addEventListener("click", async () => {
-      const user = auth.currentUser;
-      if (!user) return;
-
-      const title = memoTitleInput.value.trim();
-      const content = editor.getValue();
-      const language = languageSelect.value;
-      const theme = themeSelect.value;
-
-      if (!title && !content.trim()) {
-        setMemoMessage("제목이나 내용 중 하나는 입력해 주세요.");
-        return;
-      }
-
-      setMemoMessage("저장 중...");
-      const userMemosCol = collection(db, "users", user.uid, "memos");
-
-      try {
-        if (editingMemoId) {
-          const memoDocRef = doc(db, "users", user.uid, "memos", editingMemoId);
-          await updateDoc(memoDocRef, {
-            title: title || "제목 없음",
-            content,
-            language,
-            theme,
-            updatedAt: serverTimestamp()
-          });
-          setMemoMessage("메모가 수정되었습니다.");
-        } else {
-          await addDoc(userMemosCol, {
-            title: title || "제목 없음",
-            content,
-            language,
-            theme,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp()
-          });
-          setMemoMessage("메모가 저장되었습니다.");
-        }
-        resetMemoForm();
-        await loadMemos(user.uid);
-      } catch (err) {
-        setMemoMessage("저장 실패 (Firestore 규칙을 확인해 주세요): " + err.message);
-      }
-    });
-
-    cancelEditBtn.addEventListener("click", () => {
-      resetMemoForm();
-      setMemoMessage("");
-    });
-
-    async function loadMemos(uid) {
-      memoListEl.innerHTML = '<p class="empty">메모를 불러오는 중...</p>';
-      try {
-        const q = query(collection(db, "users", uid, "memos"), orderBy("createdAt", "desc"));
-        const snapshot = await getDocs(q);
-
-        if (snapshot.empty) {
-          memoListEl.innerHTML = '<p class="empty">아직 저장된 메모가 없습니다.</p>';
-          return;
-        }
-
-        memoListEl.innerHTML = "";
-        snapshot.forEach((docSnap) => {
-          const data = docSnap.data();
-          const memoLang = LANGUAGE_MODE_MAP[data.language] ? data.language : "text";
-          const memoTheme = THEME_LABEL_MAP[data.theme] ? data.theme : "monokai";
-
-          const item = document.createElement("div");
-          item.className = "memo-item";
-
-          const headerEl = document.createElement("div");
-          headerEl.className = "memo-header";
-
-          const titleEl = document.createElement("div");
-          titleEl.className = "memo-title";
-          titleEl.textContent = data.title || "제목 없음";
-
-          const badgesEl = document.createElement("div");
-          badgesEl.className = "badges";
-
-          const langBadge = document.createElement("span");
-          langBadge.className = "badge";
-          langBadge.textContent = memoLang;
-
-          const themeBadge = document.createElement("span");
-          themeBadge.className = "badge theme-badge";
-          themeBadge.textContent = THEME_LABEL_MAP[memoTheme] || memoTheme;
-
-          badgesEl.appendChild(langBadge);
-          badgesEl.appendChild(themeBadge);
-          headerEl.appendChild(titleEl);
-          headerEl.appendChild(badgesEl);
-
-          const highlightBox = document.createElement("div");
-          highlightBox.className = "memo-highlight-box";
-
-          const footerEl = document.createElement("div");
-          footerEl.className = "memo-footer";
-
-          const dateEl = document.createElement("span");
-          dateEl.className = "memo-date";
-          if (data.createdAt && typeof data.createdAt.toDate === "function") {
-            dateEl.textContent = data.createdAt.toDate().toLocaleString("ko-KR");
-          } else {
-            dateEl.textContent = "방금 전";
+    const QUESTIONS = [
+      {
+        id: 'Q1',
+        emoji: '🗓️',
+        category: '방학 계획 세우기',
+        bg: '#FFF8DC',
+        border: '#FCD34D',
+        badgeBg: '#FEF3C7',
+        badgeColor: '#B45309',
+        text: '방학 시작 전에 구체적인 공부 계획을 짰나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '시간표와 목표까지 꼼꼼히 짰다!',
+            scoreText: '계획+25 실행+5',
+            stats: { plan: 25, exec: 5, focus: 0, ctrl: 0 },
+            reason: '구체적인 시간표와 목표를 세워두면 방학 초기에 방향을 잃지 않아요.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '대충 머릿속으로만 생각했다',
+            scoreText: '계획+12',
+            stats: { plan: 12, exec: 0, focus: 0, ctrl: 0 },
+            reason: '머릿속 계획만으로는 하루가 바쁠 때 우선순위가 흐려지기 쉽습니다.',
+            mission: { title: '머릿속 계획을 종이에 꺼내기', desc: '오늘 할 공부 3가지만 포스트잇에 적고 책상 앞에 붙여보세요.' }
+          },
+          {
+            key: 'C',
+            label: '따로 계획은 안 세웠다',
+            scoreText: '계획+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '계획 없이 시작하면 그날 기분에 따라 공부량이 크게 달라질 수 있어요.',
+            mission: { title: '최소한의 1일 계획표 만들기', desc: '거창한 한 달 계획 대신, 내일 오전/오후 할 일 딱 2개만 먼저 정해보세요.' }
           }
+        ]
+      },
+      {
+        id: 'Q2',
+        emoji: '✅',
+        category: '계획 실행 정도',
+        bg: '#E6FBF4',
+        border: '#6EE7B7',
+        badgeBg: '#D1FAE5',
+        badgeColor: '#047857',
+        text: '세운 계획(또는 하루 목표)을 얼마나 실행하고 있나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '80% 이상 거의 다 지킨다!',
+            scoreText: '실행+25 계획+5',
+            stats: { plan: 5, exec: 25, focus: 0, ctrl: 0 },
+            reason: '높은 실행률은 자기효능감을 키워 다음 계획도 더 잘 지키게 해줍니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '절반 정도는 지키고 있다',
+            scoreText: '실행+13',
+            stats: { plan: 0, exec: 13, focus: 0, ctrl: 0 },
+            reason: '절반 이상 해내고 있으니 계획 분량을 현실적으로 조정하면 완성률이 껑충 뜁니다.',
+            mission: { title: '계획량 20% 다이어트하기', desc: '할 일을 조금 줄여서 100% 완료하는 성취감을 먼저 경험해보세요.' }
+          },
+          {
+            key: 'C',
+            label: '작심삼일... 거의 못 지켰다',
+            scoreText: '실행+2',
+            stats: { plan: 0, exec: 2, focus: 0, ctrl: 0 },
+            reason: '처음부터 너무 큰 목표를 잡으면 쉽게 지칠 수 있어요. 작은 성공부터 시작해 보세요.',
+            mission: { title: '딱 25분 뽀모도로 성공하기', desc: '타이머를 25분에 맞추고 한 과목만 끝내는 작은 성공부터 쌓아보세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q3',
+        emoji: '🙋',
+        category: '스스로 하는 정도',
+        bg: '#E6F2FF',
+        border: '#93C5FD',
+        badgeBg: '#DBEAFE',
+        badgeColor: '#1D4ED8',
+        text: '공부할 때 스스로 책상에 앉나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '누가 말 안 해도 스스로 시작한다',
+            scoreText: '실행+15 집중+10 조절+10',
+            stats: { plan: 0, exec: 15, focus: 10, ctrl: 10 },
+            reason: '외부 잔소리 없이 스스로 앉는 힘은 자기주도 학습의 핵심 엔진입니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '반은 스스로, 반은 엄마/학원 잔소리 듣고 한다',
+            scoreText: '실행+7 조절+5',
+            stats: { plan: 0, exec: 7, focus: 0, ctrl: 5 },
+            reason: '시작 신호만 스스로 만들면 잔소리 없이도 훨씬 기분 좋게 공부할 수 있어요.',
+            mission: { title: '잔소리 듣기 전 먼저 시작하기', desc: '매일 정해진 알람이 울리면 5분 안에 책상에 앉는 루틴을 만들어보세요.' }
+          },
+          {
+            key: 'C',
+            label: '거의 잔소리나 강제성이 있어야 앉는다',
+            scoreText: '실행+0 조절+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '강제성에만 의존하면 혼자 있는 방학 시간에 공부 흐름이 끊기기 쉽습니다.',
+            mission: { title: '5분만 책 펴기 룰 적용', desc: '공부하기 싫을 땐 “딱 5분만 앉아있자”고 생각하고 시작 장벽을 낮춰보세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q4',
+        emoji: '🎮',
+        category: '게임 시간 조절',
+        bg: '#FFECE6',
+        border: '#FDBA74',
+        badgeBg: '#FFEDD5',
+        badgeColor: '#C2410C',
+        text: '하루에 게임은 얼마나 하나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '정해진 시간(1시간 이내)만 하거나 안 한다',
+            scoreText: '조절+25 집중+5',
+            stats: { plan: 0, exec: 0, focus: 5, ctrl: 25 },
+            reason: '게임 시간을 스스로 제한하는 습관은 방학 중 시간 관리에 큰 강점이 됩니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '1~2시간 정도, 가끔 더 할 때도 있다',
+            scoreText: '조절+12',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 12 },
+            reason: '공부 전에 게임을 먼저 하면 끝맺음이 어려워질 수 있어요. 순서만 바꿔도 달라집니다.',
+            mission: { title: '게임은 공부 끝난 뒤 보상으로!', desc: '오늘 할 일을 마친 뒤 정해진 시간만 게임을 즐기는 선후 관계를 지켜보세요.' }
+          },
+          {
+            key: 'C',
+            label: '시간 가는 줄 모르고 3시간 이상 한다',
+            scoreText: '조절+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '장시간 게임은 집중력과 다음 날 컨디션까지 함께 가져갈 수 있습니다.',
+            mission: { title: '게임 타이머·접근 제한 걸기', desc: '하루 1시간 제한 타이머를 설정하고, 공부 시작 전엔 PC/폰을 완전히 꺼두세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q5',
+        emoji: '📱',
+        category: '유튜브·스마트폰 사용',
+        bg: '#FFEAF2',
+        border: '#F9A8D4',
+        badgeBg: '#FCE7F3',
+        badgeColor: '#BE185D',
+        text: '공부할 때나 쉴 때 유튜브·폰은 얼마나 보나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '공부할 땐 딴 곳에 두고, 쉬는 시간에만 본다',
+            scoreText: '조절+25 집중+10',
+            stats: { plan: 0, exec: 0, focus: 10, ctrl: 25 },
+            reason: '공부와 휴식의 경계를 분명히 지키는 것이 짧은 시간에 높은 집중을 만드는 비결입니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '가끔 보다가 조금 길어진다',
+            scoreText: '조절+12 집중+4',
+            stats: { plan: 0, exec: 0, focus: 4, ctrl: 12 },
+            reason: '책상 위에 폰이 보이면 무의식적으로 손이 가기 쉬워요. 거리를 조금만 늘려보세요.',
+            mission: { title: '공부 중 스마트폰 시야 밖 분리', desc: '폰을 뒤집어 두기만 해도 집중력이 오르지만, 다른 방이나 가방에 넣으면 효과가 2배!' }
+          },
+          {
+            key: 'C',
+            label: '틈만 나면 쇼츠·유튜브를 끝없이 본다',
+            scoreText: '조절+0 집중+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '숏폼 알고리즘은 몇 분 사이 한 시간을 순식간에 지나가게 만듭니다.',
+            mission: { title: '쇼츠/릴스 앱 알림 끄고 잠금', desc: '방학 동안만 유튜브·SNS 알림을 끄고, 열공 앱(포커스 타이머)을 켜보세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q6',
+        emoji: '📚',
+        category: '스터디카페(스카)·자습 집중도',
+        bg: '#F1ECFF',
+        border: '#C4B5FD',
+        badgeBg: '#EDE9FE',
+        badgeColor: '#6D28D9',
+        text: '스터디카페·독서실이나 자습 공간에서 어떻게 보내나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '휴대폰 멀리 두고 찐으로 열공한다!',
+            scoreText: '집중+25 실행+10',
+            stats: { plan: 0, exec: 10, focus: 25, ctrl: 0 },
+            reason: '자습 공간에서 몰입도를 높여두면 방학 전체 공부량의 밀도가 달라집니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '열공 반, 딴짓·멍때리기 반이다',
+            scoreText: '집중+13 실행+5',
+            stats: { plan: 0, exec: 5, focus: 13, ctrl: 0 },
+            reason: '자리에 오래 앉아 있는 것보다 집중하는 40분을 만드는 것이 훨씬 효율적이에요.',
+            mission: { title: '자습 시작 직후 휴대폰 가방행', desc: '자리에 앉자마자 폰을 비행기 모드로 바꾸고 가방 깊숙이 넣어보세요.' }
+          },
+          {
+            key: 'C',
+            label: '출석만 찍거나 자습 시간을 거의 못 채운다',
+            scoreText: '집중+2 실행+0',
+            stats: { plan: 0, exec: 0, focus: 2, ctrl: 0 },
+            reason: '막연한 시간 목표 대신 구체적인 분량 목표를 세우면 시작과 마무리가 뚜렷해집니다.',
+            mission: { title: '입장 목표 페이지 정하고 시작하기', desc: '시간만 채우지 말고 “문제집 4쪽 풀고 나오기”처럼 분량 목표를 정하세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q7',
+        emoji: '🔄',
+        category: '계획 수정 및 피드백',
+        bg: '#E6F2FF',
+        border: '#93C5FD',
+        badgeBg: '#DBEAFE',
+        badgeColor: '#1D4ED8',
+        text: '계획이 밀리거나 안 맞을 때 어떻게 하나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '원인을 찾고 내 수준에 맞게 바로 수정한다',
+            scoreText: '계획+25 실행+10',
+            stats: { plan: 25, exec: 10, focus: 0, ctrl: 0 },
+            reason: '계획을 유연하게 다듬는 능력은 끝까지 완주하는 자기주도 학습자의 특징입니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '밀린 것만 억지로 다음 날로 미룬다',
+            scoreText: '계획+10 실행+5',
+            stats: { plan: 10, exec: 5, focus: 0, ctrl: 0 },
+            reason: '밀린 일정이 쌓이면 다음 날 계획표가 부담스럽게 느껴질 수 있어요.',
+            mission: { title: '주말 10분 계획 리셋 타임', desc: '밀린 계획을 다음 날에 쌓지 말고, 주말에 버릴 것과 할 것을 정리하세요.' }
+          },
+          {
+            key: 'C',
+            label: '에라 모르겠다, 그냥 포기한다',
+            scoreText: '계획+0 실행+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '하루 계획이 틀어졌다고 방학 전체가 망한 것은 아니에요. 오늘부터 다시 시작하면 됩니다!',
+            mission: { title: '밀린 계획 과감히 지우고 재시작', desc: '완벽하지 않아도 괜찮아요! 어제 밀린 건 잊고 오늘 할 일 1개만 새로 써보세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q8',
+        emoji: '🎯',
+        category: '자기주도 마인드',
+        bg: '#E6FBF4',
+        border: '#6EE7B7',
+        badgeBg: '#D1FAE5',
+        badgeColor: '#047857',
+        text: '이번 방학을 "내 것"으로 만들고 싶은 마음이 있나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '당연하지! 성적·실력 꼭 올리고 싶다',
+            scoreText: '올스탯+10',
+            stats: { plan: 10, exec: 10, focus: 10, ctrl: 10 },
+            reason: '스스로 성장하고 싶다는 분명한 의지가 모든 좋은 습관의 출발점입니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '잘하고 싶긴 한데 의지가 자꾸 꺾인다',
+            scoreText: '올스탯+5',
+            stats: { plan: 5, exec: 5, focus: 5, ctrl: 5 },
+            reason: '의지가 흔들릴 때는 목표를 눈앞에 시각화해 두면 다시 마음을 다잡기 쉬워요.',
+            mission: { title: '방학 끝의 나를 한 줄로 상상하기', desc: '개학날 달라진 내 모습을 한 줄로 적어보고, 공부할 때마다 한 번씩 읽어보세요.' }
+          },
+          {
+            key: 'C',
+            label: '솔직히 귀찮고 놀고만 싶다',
+            scoreText: '올스탯+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '놀고 싶은 마음은 당연하지만, 하루 30분만 투자해도 방학 끝의 여유가 달라집니다.',
+            mission: { title: '놀기 전에 딱 30분만 투자하기', desc: '하루 24시간 중 30분만 내 미래에 투자해도 방학이 끝날 땐 큰 차이가 생겨요!' }
+          }
+        ]
+      },
+      {
+        id: 'Q9',
+        emoji: '🧠',
+        category: '과목 우선순위 정하기',
+        bg: '#FFF8DC',
+        border: '#FCD34D',
+        badgeBg: '#FEF3C7',
+        badgeColor: '#B45309',
+        text: '하루 공부를 시작할 때 어떤 과목부터 손대나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '중요하거나 취약한 과목을 먼저 배치한다',
+            scoreText: '계획+15 실행+10',
+            stats: { plan: 15, exec: 10, focus: 0, ctrl: 0 },
+            reason: '에너지가 가장 좋을 때 핵심 과목을 배치하면 효율과 성취감이 동시에 높아집니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '그날 기분이나 쉬운 과목부터 시작한다',
+            scoreText: '계획+7 실행+5',
+            stats: { plan: 7, exec: 5, focus: 0, ctrl: 0 },
+            reason: '쉬운 과목으로 워밍업하는 것도 좋지만, 중요한 과목 시작 시간을 미리 정해두세요.',
+            mission: { title: '핵심 과목 시작 시간 고정하기', desc: '매일 오전 또는 스카 첫 1시간은 가장 중요한 과목 1개에 먼저 배정해보세요.' }
+          },
+          {
+            key: 'C',
+            label: '그때그때 끌리는 것만 조금씩 한다',
+            scoreText: '계획+0 실행+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '순서 없이 움직이면 좋아하는 과목만 하고 정작 필요한 공부는 뒤로 밀리기 쉽습니다.',
+            mission: { title: '오늘의 1순위 과목 1개 지목하기', desc: '공부 시작 전 오늘 반드시 챙길 핵심 과목 1개를 정하고 그 과목부터 열어보세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q10',
+        emoji: '⏱️',
+        category: '공부 시간 기록·점검',
+        bg: '#E6FBF4',
+        border: '#6EE7B7',
+        badgeBg: '#D1FAE5',
+        badgeColor: '#047857',
+        text: '오늘 내가 실제로 얼마나 공부했는지 기록하거나 확인하나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '순공 시간이나 완료 항목을 매일 기록한다',
+            scoreText: '계획+10 실행+15 조절+5',
+            stats: { plan: 10, exec: 15, focus: 0, ctrl: 5 },
+            reason: '기록은 스스로를 객관적으로 돌아보게 하고 다음 날 계획을 더 정확하게 만듭니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '가끔 생각날 때만 대충 떠올려 본다',
+            scoreText: '계획+5 실행+7',
+            stats: { plan: 5, exec: 7, focus: 0, ctrl: 0 },
+            reason: '복잡한 앱이나 표가 아니어도 하루 끝 3줄 기록만으로도 큰 차이가 생깁니다.',
+            mission: { title: '하루 끝 3줄 공부 일지 쓰기', desc: '자기 전 [잘한 점 / 아쉬운 점 / 내일 첫 할 일]을 딱 세 줄만 적어보세요.' }
+          },
+          {
+            key: 'C',
+            label: '전혀 기록하지 않고 감으로만 지낸다',
+            scoreText: '계획+0 실행+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '기록이 없으면 멍하니 앉아 있던 시간도 공부한 시간으로 착각하기 쉽습니다.',
+            mission: { title: '오늘 순공 타이머 1번 켜보기', desc: '스톱워치나 타이머를 켜고 실제로 집중한 시간만 재어보며 내 페이스를 확인해보세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q11',
+        emoji: '🤝',
+        category: '막힐 때 질문·도움 요청',
+        bg: '#E6F2FF',
+        border: '#93C5FD',
+        badgeBg: '#DBEAFE',
+        badgeColor: '#1D4ED8',
+        text: '모르는 개념이나 문제가 오래 안 풀릴 때 어떻게 하나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '충분히 고민한 뒤 교과서·선생님·질문으로 해결한다',
+            scoreText: '집중+15 실행+10',
+            stats: { plan: 0, exec: 10, focus: 15, ctrl: 0 },
+            reason: '스스로 시도한 흔적을 남긴 뒤 질문하면 이해 속도와 기억력이 훨씬 오래갑니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '답지를 금방 보거나 그냥 넘겨버린다',
+            scoreText: '집중+6 실행+5',
+            stats: { plan: 0, exec: 5, focus: 6, ctrl: 0 },
+            reason: '답지를 일찍 보면 스스로 풀이 길을 찾는 연습 기회가 줄어들 수 있어요.',
+            mission: { title: '답지 보기 전 10분 고민 규칙', desc: '막힐 때 바로 답지를 보지 말고 10분만 고민한 뒤, 어디서 막혔는지 표시해보세요.' }
+          },
+          {
+            key: 'C',
+            label: '막히는 순간 의욕이 꺾여 그날 공부를 접는다',
+            scoreText: '집중+0 실행+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '어려운 문제 하나가 전체 공부 흐름을 멈추지 않도록 난이도 조절이 필요합니다.',
+            mission: { title: '막힌 문제는 별표 치고 다음 문제로', desc: '한 문제에 너무 오래 묶이지 말고 별표로 표시해 둔 뒤 쉬운 문제부터 이어가세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q12',
+        emoji: '🔋',
+        category: '쉬는 시간·체력 관리',
+        bg: '#FFECE6',
+        border: '#FDBA74',
+        badgeBg: '#FFEDD5',
+        badgeColor: '#C2410C',
+        text: '공부 중간 쉬는 시간과 체력 관리는 어떻게 하고 있나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '10분 내외로 스트레칭·산책하며 깔끔하게 쉰다',
+            scoreText: '조절+15 집중+10',
+            stats: { plan: 0, exec: 0, focus: 10, ctrl: 15 },
+            reason: '짧고 개운한 휴식은 뇌 피로를 덜어주고 다음 집중 타임의 효율을 높여줍니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '쉬는 시간이 자꾸 20~30분씩 늘어진다',
+            scoreText: '조절+7 집중+4',
+            stats: { plan: 0, exec: 0, focus: 4, ctrl: 7 },
+            reason: '휴식 끝나는 시간을 미리 정해두지 않으면 쉬는 시간이 길어지기 쉽습니다.',
+            mission: { title: '휴식 타이머 10분 알람 설정', desc: '쉬기 시작할 때 10분 알람을 먼저 맞추고, 울리면 자리로 돌아오는 습관을 들여보세요.' }
+          },
+          {
+            key: 'C',
+            label: '쉬다가 그대로 눕거나 영상 보느라 흐름이 끊긴다',
+            scoreText: '조절+0 집중+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '눕거나 영상을 켜면 다시 책상에 앉기까지 에너지가 두 배로 들게 됩니다.',
+            mission: { title: '쉬는 시간엔 눕지 않고 일어서기', desc: '쉬는 동안 침대나 소파에 눕지 말고 스트레칭이나 물 마시기로 짧게 마무리해보세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q13',
+        emoji: '✍️',
+        category: '오답노트·복습 습관',
+        bg: '#FFEAF2',
+        border: '#F9A8D4',
+        badgeBg: '#FCE7F3',
+        badgeColor: '#BE185D',
+        text: '틀린 문제나 배운 내용을 복습·오답 정리하고 있나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '틀린 이유를 적고 정해진 날에 다시 풀어본다',
+            scoreText: '실행+15 집중+15',
+            stats: { plan: 0, exec: 15, focus: 15, ctrl: 0 },
+            reason: '오답 원인을 분석하고 다시 풀어보는 습관은 방학 동안 실력을 탄탄하게 쌓아줍니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '가끔 훑어보긴 하지만 다시 풀진 않는다',
+            scoreText: '실행+7 집중+7',
+            stats: { plan: 0, exec: 7, focus: 7, ctrl: 0 },
+            reason: '눈으로만 훑기보다 손으로 직접 다시 풀어볼 때 진짜 내 실력이 됩니다.',
+            mission: { title: '오늘 틀린 문제 3개 다시 풀어보기', desc: '문제집 전체가 아니라 오늘 틀린 문제 중 가장 중요한 3개만 직접 다시 풀어보세요.' }
+          },
+          {
+            key: 'C',
+            label: '채점만 하고 덮어두는 편이다',
+            scoreText: '실행+0 집중+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '채점 후 바로 덮어버리면 약점을 고칠 기회를 놓치기 쉽습니다.',
+            mission: { title: '오답 원인 한 줄 메모 남기기', desc: '공부 마무리 5분 전에 틀린 문제 옆에 “개념 부족/계산 실수/문제 놓침” 중 하나를 적어보세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q14',
+        emoji: '🌙',
+        category: '수면·기상 리듬',
+        bg: '#F1ECFF',
+        border: '#C4B5FD',
+        badgeBg: '#EDE9FE',
+        badgeColor: '#6D28D9',
+        text: '방학 동안 자고 일어나는 생활 리듬은 어떤가요?',
+        choices: [
+          {
+            key: 'A',
+            label: '매일 비슷한 시각에 자고 일어나 리듬이 일정하다',
+            scoreText: '계획+10 실행+10 조절+10',
+            stats: { plan: 10, exec: 10, focus: 0, ctrl: 10 },
+            reason: '일정한 수면 리듬은 낮 시간 집중력과 계획 실행력을 안정적으로 받쳐줍니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '조금 늦게 자고 늦게 일어나지만 크게 무너지진 않는다',
+            scoreText: '계획+5 실행+5 조절+5',
+            stats: { plan: 5, exec: 5, focus: 0, ctrl: 5 },
+            reason: '기상 시간을 30분만 앞당겨도 오전 시간을 훨씬 알차게 쓸 수 있어요.',
+            mission: { title: '취침 30분 전 스마트폰 내려두기', desc: '잠들기 30분 전에는 화면을 끄고 내일 할 일 1가지만 적은 뒤 휴식을 취해보세요.' }
+          },
+          {
+            key: 'C',
+            label: '새벽에 늦게 자고 낮에 일어나 하루가 꼬인다',
+            scoreText: '계획+0 실행+0 조절+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '수면 시각이 뒤집히면 하루 전체 일정과 집중력이 함께 흔들리기 쉽습니다.',
+            mission: { title: '기상 알람 후 15분 내 일어나기', desc: '알람을 끄고 다시 눕지 않도록 책상 쪽에 알람을 두고 정해진 시간에 일어나보세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q15',
+        emoji: '🧹',
+        category: '방해 요소 차단·환경 정리',
+        bg: '#E6F2FF',
+        border: '#93C5FD',
+        badgeBg: '#DBEAFE',
+        badgeColor: '#1D4ED8',
+        text: '공부하기 전 책상 정리와 방해 요소 차단은 잘 되나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '불필요한 물건·알림을 치우고 바로 시작한다',
+            scoreText: '계획+5 집중+15 조절+10',
+            stats: { plan: 5, exec: 0, focus: 15, ctrl: 10 },
+            reason: '깔끔한 환경과 알림 차단은 딴짓 유혹을 줄이고 몰입 시간을 늘려줍니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '책상이 조금 어질러져 있거나 알림이 울릴 때가 있다',
+            scoreText: '집중+7 조절+6',
+            stats: { plan: 0, exec: 0, focus: 7, ctrl: 6 },
+            reason: '시작 전 2분만 환경을 정리해도 시선이 분산되는 것을 크게 줄일 수 있습니다.',
+            mission: { title: '공부 전 2분 책상·알림 정리', desc: '당장 필요한 교재·필기구만 남기고 방해 알림을 끈 뒤 공부를 시작해보세요.' }
+          },
+          {
+            key: 'C',
+            label: '정리하다가 딴짓을 하거나 산만한 환경에서 공부한다',
+            scoreText: '집중+0 조절+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '산만한 환경에서는 의지만으로 집중을 유지하기가 훨씬 어렵습니다.',
+            mission: { title: '공부 존(Zone) 세팅하고 시작하기', desc: '책상 위 간식·잡동사니를 치우고 집중할 교재만 펼쳐둔 자리에서 시작해보세요.' }
+          }
+        ]
+      },
+      {
+        id: 'Q16',
+        emoji: '🏁',
+        category: '주간 목표 점검·보상 조절',
+        bg: '#E6FBF4',
+        border: '#6EE7B7',
+        badgeBg: '#D1FAE5',
+        badgeColor: '#047857',
+        text: '일주일 단위로 내 공부 흐름을 돌아보고 스스로 보상하나요?',
+        choices: [
+          {
+            key: 'A',
+            label: '주간 목표를 점검하고 성취에 맞춰 건강하게 보상한다',
+            scoreText: '계획+15 실행+10 조절+10',
+            stats: { plan: 15, exec: 10, focus: 0, ctrl: 10 },
+            reason: '스스로 점검하고 건강한 보상을 주는 습관은 방학 끝까지 지치지 않게 도와줍니다.',
+            mission: null
+          },
+          {
+            key: 'B',
+            label: '주간 점검은 잘 안 하지만 가끔 보상만 챙긴다',
+            scoreText: '계획+6 실행+5 조절+5',
+            stats: { plan: 6, exec: 5, focus: 0, ctrl: 5 },
+            reason: '목표 달성 기준과 보상을 미리 연결해 두면 자기조절력이 한층 더 단단해집니다.',
+            mission: { title: '주간 성취 기준 + 보상 미리 정하기', desc: '이번 주 지킬 기준을 먼저 정하고, 달성했을 때 즐길 나만의 보상을 미리 약속해보세요.' }
+          },
+          {
+            key: 'C',
+            label: '점검도 보상도 없이 흐지부지 지나간다',
+            scoreText: '계획+0 실행+0 조절+0',
+            stats: { plan: 0, exec: 0, focus: 0, ctrl: 0 },
+            reason: '중간 점검이 없으면 개선 포인트를 놓치기 쉽습니다. 주 1회 10분 점검을 시작해보세요.',
+            mission: { title: '주간 10분 성장 체크인 하기', desc: '일주일에 한 번 10분만 내어 잘 된 점 1가지와 다음 주 바꿀 점 1가지를 적어보세요.' }
+          }
+        ]
+      }
+    ];
 
-          const actionsEl = document.createElement("div");
-          actionsEl.className = "memo-actions";
+    const FALLBACK_MISSIONS = {
+      plan: {
+        title: '주간 계획 피드백 루틴 유지',
+        desc: '일주일에 한 번, 가장 잘 지켜진 공부 시간대를 찾아 다음 주 계획에 반영해보세요.',
+        reason: '계획력을 더 정교하게 다듬어 방학 끝까지 흔들리지 않는 루틴을 만들기 위함이에요.'
+      },
+      exec: {
+        title: '기상 직후 첫 공부 10분 유지',
+        desc: '하루의 첫 성취가 나머지 시간을 끌어줍니다. 지금의 실행력을 계속 지켜주세요!',
+        reason: '실행력을 꾸준히 이어가며 방학 목표 달성률을 높이기 위한 추천 미션이에요.'
+      },
+      focus: {
+        title: '깊은 몰입 시간(딥워크) 늘리기',
+        desc: '25분 집중에 익숙해졌다면 45분 연속 집중에 도전해 실력을 끌어올려보세요.',
+        reason: '집중력을 한 단계 더 끌어올려 짧은 시간에 더 많은 성과를 내기 위한 미션이에요.'
+      },
+      ctrl: {
+        title: '유혹 환경 사전 차단 유지',
+        desc: '디지털 기기 조절 습관이 훌륭해요. 쉬는 시간 스트레칭으로 컨디션까지 챙겨보세요!',
+        reason: '자기조절력을 안정적으로 유지하며 방학 생활 리듬을 지키기 위한 추천 미션이에요.'
+      }
+    };
 
-          const editBtn = document.createElement("button");
-          editBtn.className = "btn-edit";
-          editBtn.type = "button";
-          editBtn.textContent = "수정";
-          editBtn.addEventListener("click", () => {
-            editingMemoId = docSnap.id;
-            memoTitleInput.value = data.title || "";
-            languageSelect.value = memoLang;
-            themeSelect.value = memoTheme;
-            applyEditorSettings();
-            editor.setValue(data.content || "");
-            saveMemoBtn.textContent = "수정 완료";
-            cancelEditBtn.classList.remove("hidden");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            setTimeout(() => editor.refresh(), 50);
+    const STAT_META = [
+      { key: 'plan', label: '🗓️ 계획력', color: '#F59E0B' },
+      { key: 'exec', label: '✅ 실행력', color: '#10B981' },
+      { key: 'focus', label: '📚 집중력', color: '#3B82F6' },
+      { key: 'ctrl', label: '📱 자기조절력', color: '#F97316' }
+    ];
+
+    const WEAKNESS_ROUTINES = {
+      plan: {
+        label: '계획력',
+        tip: '계획 세우기와 점검·수정이 조금 버겁다면 ‘작게 쪼개고 유연하게 고치는 연습’이 필요해요.',
+        days: [
+          { day: '1일차', task: '오늘 할 일 딱 3개만 종이에 적기' },
+          { day: '2일차', task: '핵심 과목 1개를 오전/오후 중 시간대에 배치하기' },
+          { day: '3일차', task: '밀린 항목이 생기면 억지로 쌓지 않고 우선순위 재정렬하기' },
+          { day: '4일차', task: '순공 타이머로 실제 걸린 시간 기록해 보기' },
+          { day: '5일차', task: '내일 할 일 첫 번째 항목을 전날 밤에 미리 적어두기' },
+          { day: '6일차', task: '이번 주 잘 지켜진 시간대 1곳 찾아 동그라미 치기' },
+          { day: '7일차', task: '10분 주간 회고 후 다음 주 1일 목표량 다듬기' }
+        ]
+      },
+      exec: {
+        label: '실행력',
+        tip: '계획을 세워도 시작과 끝맺음이 어렵다면 ‘5분 시작 + 작은 완료’로 실행 마찰을 줄여보세요.',
+        days: [
+          { day: '1일차', task: '공부하기 싫을 때 “5분만 책 펴기”로 시작하기' },
+          { day: '2일차', task: '하루 목표 분량을 20% 줄여 100% 완수 경험 만들기' },
+          { day: '3일차', task: '잔소리 듣기 전 정해진 시간에 먼저 책상에 앉기' },
+          { day: '4일차', task: '25분 집중 타이머 2회 연속 달성하기' },
+          { day: '5일차', task: '틀린 문제 3개만 직접 다시 풀어 마무리하기' },
+          { day: '6일차', task: '공부 끝난 뒤 정해진 시간만큼만 자유시간 갖기' },
+          { day: '7일차', task: '일주일 동안 완료한 미션 개수를 세어 스스로 칭찬하기' }
+        ]
+      },
+      focus: {
+        label: '집중력',
+        tip: '공부 중 딴짓이나 막힘이 잦다면 ‘환경 정리 + 짧은 몰입 블록’으로 집중 밀도를 높여보세요.',
+        days: [
+          { day: '1일차', task: '공부 전 2분 책상 정리 후 불필요한 물건 치우기' },
+          { day: '2일차', task: '자습 시작 직후 휴대폰을 가방이나 다른 곳에 두기' },
+          { day: '3일차', task: '25분 집중 타이머 동안 한 가지 과제만 집중하기' },
+          { day: '4일차', task: '안 풀리는 문제는 10분 고민 후 표시하고 흐름 잇기' },
+          { day: '5일차', task: '틀린 문제 원인을 한 줄로 적어 오답 포인트 잡기' },
+          { day: '6일차', task: '40분 집중 블록 1회에 도전해 보기' },
+          { day: '7일차', task: '가장 몰입이 잘 된 시간대와 장소 기록하기' }
+        ]
+      },
+      ctrl: {
+        label: '자기조절력',
+        tip: '게임·영상·휴식 시간이 길어지기 쉽다면 ‘순서 규칙(공부 후 보상)과 알람’으로 경계를 세워보세요.',
+        days: [
+          { day: '1일차', task: '공부 시간 동안 유튜브·게임·SNS 알림 끄기' },
+          { day: '2일차', task: '게임·영상은 오늘 목표를 마친 뒤 보상으로만 즐기기' },
+          { day: '3일차', task: '쉬는 시간 시작 전 10분 타이머를 미리 맞춰두기' },
+          { day: '4일차', task: '쉬는 동안 눕지 않고 스트레칭·물 마시기로 전환하기' },
+          { day: '5일차', task: '취침 30분 전 화면을 끄고 수면 리듬 지키기' },
+          { day: '6일차', task: '하루 게임/영상 총 사용 시간을 돌아보고 조절하기' },
+          { day: '7일차', task: '이번 주 유혹을 이겨낸 순간 1가지 기록하기' }
+        ]
+      }
+    };
+
+    const RESULT_TIERS = [
+      {
+        id: 'MASTER',
+        min: 80,
+        max: 100,
+        rangeText: '80~100점',
+        emoji: '🏆',
+        title: '최상위 자기주도 마스터',
+        pillBg: '#FEF3C7',
+        pillColor: '#92400E',
+        border: '#F59E0B',
+        desc: '스스로 계획하고 실행하며 완벽히 컨트롤하는 성장형 인재! 방학이 끝나면 압도적인 실력 차이를 만들게 돼요.',
+        confetti: true
+      },
+      {
+        id: 'POTENTIAL',
+        min: 55,
+        max: 79,
+        rangeText: '55~79점',
+        emoji: '🌱',
+        title: '성장 잠재력 폭주형',
+        pillBg: '#D1FAE5',
+        pillColor: '#065F46',
+        border: '#10B981',
+        desc: '기본기는 충분해요! 스마트폰·게임 유혹만 조금 줄이고 계획 수정과 복습 루틴만 다듬으면 최상위권 도약은 시간문제!',
+        confetti: true
+      },
+      {
+        id: 'CHALLENGER',
+        min: 30,
+        max: 54,
+        rangeText: '30~54점',
+        emoji: '⚡',
+        title: '흔들리는 도전자',
+        pillBg: '#DBEAFE',
+        pillColor: '#1E40AF',
+        border: '#3B82F6',
+        desc: '열정은 있지만 실행력과 자기조절이 들쑥날쑥해요. 책상 정리와 25분 집중 타이머부터 딱 하나씩만 바꿔보세요.',
+        confetti: false
+      },
+      {
+        id: 'RESET',
+        min: 0,
+        max: 29,
+        rangeText: '0~29점',
+        emoji: '🚨',
+        title: '방학 리셋 시급형',
+        pillBg: '#FFE4E6',
+        pillColor: '#9F1239',
+        border: '#F43F5E',
+        desc: '아직은 계획과 통제가 부족해 시간이 흘러가고 있어요. 오늘부터 거창한 계획 대신 ‘딱 25분 열공’으로 작은 성공을 만들어봐요!',
+        confetti: false
+      }
+    ];
+
+    function computeMaxRawByStat() {
+      const maxByStat = { plan: 0, exec: 0, focus: 0, ctrl: 0 };
+      QUESTIONS.forEach((q) => {
+        const qMax = { plan: 0, exec: 0, focus: 0, ctrl: 0 };
+        q.choices.forEach((ch) => {
+          qMax.plan = Math.max(qMax.plan, ch.stats.plan || 0);
+          qMax.exec = Math.max(qMax.exec, ch.stats.exec || 0);
+          qMax.focus = Math.max(qMax.focus, ch.stats.focus || 0);
+          qMax.ctrl = Math.max(qMax.ctrl, ch.stats.ctrl || 0);
+        });
+        maxByStat.plan += qMax.plan;
+        maxByStat.exec += qMax.exec;
+        maxByStat.focus += qMax.focus;
+        maxByStat.ctrl += qMax.ctrl;
+      });
+      return maxByStat;
+    }
+
+    const MAX_RAW_BY_STAT = computeMaxRawByStat();
+
+    function getDefaultStore() {
+      return {
+        attemptsCount: 0,
+        lastResult: null,
+        completedMissions: {}
+      };
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultStore();
+        const parsed = JSON.parse(raw);
+        return {
+          attemptsCount: Number(parsed.attemptsCount) || 0,
+          lastResult: parsed.lastResult || null,
+          completedMissions: parsed.completedMissions && typeof parsed.completedMissions === 'object' ? parsed.completedMissions : {}
+        };
+      } catch (err) {
+        return getDefaultStore();
+      }
+    }
+
+    function saveStore(nextStore) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextStore));
+      } catch (err) {
+        // 저장 공간 제한 시에도 앱 동작은 유지
+      }
+    }
+
+    let store = loadStore();
+    let currentIndex = 0;
+    let answers = [];
+    let isCompleted = false;
+    let lastResultData = null;
+
+    function getLevelInfo(totalXp) {
+      const xp = Math.max(0, Number(totalXp) || 0);
+      const level = Math.floor(xp / 100) + 1;
+      const intoLevel = xp % 100;
+      const titles = [
+        '방학 새싹 탐험가',
+        '루틴 다듬는 연습생',
+        '집중력 쌓는 항해사',
+        '자기주도 러너',
+        '몰입 설계자',
+        '방학 마스터 레전드'
+      ];
+      const title = titles[Math.min(titles.length - 1, level - 1)];
+      return { level, title, xp, intoLevel };
+    }
+
+    function computeTotalXp() {
+      const missionDoneCount = Object.values(store.completedMissions).filter(Boolean).length;
+      const attemptXp = (store.attemptsCount || 0) * 35;
+      const bestScoreXp = store.lastResult ? Math.round((store.lastResult.totalScore || 0) * 0.5) : 0;
+      return attemptXp + bestScoreXp + missionDoneCount * 20;
+    }
+
+    function renderLevelWidget() {
+      const missionDoneCount = Object.values(store.completedMissions).filter(Boolean).length;
+      const info = getLevelInfo(computeTotalXp());
+      document.getElementById('level-badge').textContent = `Lv.${info.level}`;
+      document.getElementById('level-title').textContent = info.title;
+      document.getElementById('level-meta').textContent = `누적 XP ${info.xp} · 완료 미션 ${missionDoneCount}개`;
+      document.getElementById('level-bar-fill').style.width = `${info.intoLevel}%`;
+    }
+
+    function switchMode(mode) {
+      const modePlay = document.getElementById('mode-play');
+      const modeMap = document.getElementById('mode-map');
+      const tabPlay = document.getElementById('tab-play');
+      const tabMap = document.getElementById('tab-map');
+
+      if (mode === 'play') {
+        modePlay.classList.remove('hidden');
+        modeMap.classList.add('hidden');
+        tabPlay.classList.add('active');
+        tabMap.classList.remove('active');
+      } else {
+        modePlay.classList.add('hidden');
+        modeMap.classList.remove('hidden');
+        tabMap.classList.add('active');
+        tabPlay.classList.remove('active');
+        renderRoadmap();
+      }
+    }
+
+    function startGame() {
+      currentIndex = 0;
+      answers = [];
+      isCompleted = false;
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-question').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function restartGame() {
+      currentIndex = 0;
+      answers = [];
+      isCompleted = false;
+      lastResultData = null;
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-question').classList.add('hidden');
+      document.getElementById('screen-start').classList.remove('hidden');
+      renderRoadmap();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const total = QUESTIONS.length;
+      const pct = Math.round(((currentIndex + 1) / total) * 100);
+
+      document.getElementById('progress-label').textContent = `STEP ${currentIndex + 1} / ${total} · ${q.category}`;
+      document.getElementById('progress-pct').textContent = `${pct}%`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+
+      const card = document.getElementById('question-card');
+      card.style.borderColor = q.border;
+      card.classList.remove('animate-in');
+      void card.offsetWidth;
+      card.classList.add('animate-in');
+
+      const badge = document.getElementById('q-badge');
+      badge.textContent = `${q.id} · ${q.category}`;
+      badge.style.background = q.badgeBg;
+      badge.style.color = q.badgeColor;
+
+      document.getElementById('q-emoji').textContent = q.emoji;
+      document.getElementById('q-text').textContent = q.text;
+
+      const backBtn = document.getElementById('q-back-btn');
+      backBtn.style.visibility = currentIndex > 0 ? 'visible' : 'hidden';
+
+      const container = document.getElementById('choices-container');
+      container.innerHTML = q.choices
+        .map(
+          (c, idx) => `
+        <button type="button" class="choice-btn choice-${c.key.toLowerCase()} ${answers[currentIndex] === idx ? 'selected' : ''}" onclick="selectChoice(${idx})">
+          <span class="choice-letter">${c.key}</span>
+          <span class="choice-text">${c.label}</span>
+        </button>
+      `
+        )
+        .join('');
+    }
+
+    function selectChoice(choiceIdx) {
+      if (choiceIdx < 0 || choiceIdx >= QUESTIONS[currentIndex].choices.length) return;
+      answers[currentIndex] = choiceIdx;
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function goBack() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeRoadmapModal();
+        return;
+      }
+
+      const isQuestionVisible =
+        !document.getElementById('mode-play').classList.contains('hidden') &&
+        !document.getElementById('screen-question').classList.contains('hidden');
+
+      if (!isQuestionVisible) return;
+      const q = QUESTIONS[currentIndex];
+      if (!q) return;
+
+      const num = parseInt(e.key, 10);
+      const letterMap = { a: 0, b: 1, c: 2 };
+      const letterIdx = letterMap[String(e.key).toLowerCase()];
+
+      if (num >= 1 && num <= q.choices.length) {
+        e.preventDefault();
+        selectChoice(num - 1);
+      } else if (letterIdx !== undefined && letterIdx < q.choices.length) {
+        e.preventDefault();
+        selectChoice(letterIdx);
+      } else if ((e.key === 'ArrowLeft' || e.key === 'Backspace') && currentIndex > 0) {
+        e.preventDefault();
+        goBack();
+      } else if (e.key === 'ArrowRight' && answers[currentIndex] !== undefined) {
+        e.preventDefault();
+        selectChoice(answers[currentIndex]);
+      }
+    });
+
+    function showResult() {
+      isCompleted = true;
+
+      const raw = { plan: 0, exec: 0, focus: 0, ctrl: 0 };
+      const pickedMissions = [];
+
+      answers.forEach((choiceIdx, qIdx) => {
+        const q = QUESTIONS[qIdx];
+        const ch = q.choices[choiceIdx];
+        raw.plan += ch.stats.plan || 0;
+        raw.exec += ch.stats.exec || 0;
+        raw.focus += ch.stats.focus || 0;
+        raw.ctrl += ch.stats.ctrl || 0;
+
+        if (ch.mission) {
+          pickedMissions.push({
+            id: `${q.id}_${ch.key}`,
+            title: ch.mission.title,
+            desc: ch.mission.desc,
+            reason: `${q.id}(${q.category})에서 '${ch.label}'을(를) 선택했기 때문이에요.`,
+            priority: choiceIdx === 2 ? 3 : choiceIdx === 1 ? 2 : 1
           });
+        }
+      });
 
-          const delBtn = document.createElement("button");
-          delBtn.className = "btn-danger";
-          delBtn.type = "button";
-          delBtn.textContent = "삭제";
-          delBtn.addEventListener("click", async () => {
-            try {
-              await deleteDoc(doc(db, "users", uid, "memos", docSnap.id));
-              if (editingMemoId === docSnap.id) {
-                resetMemoForm();
-              }
-              await loadMemos(uid);
-            } catch (err) {
-              setMemoMessage("삭제 실패: " + err.message);
-            }
+      const normalized = {};
+      STAT_META.forEach((s) => {
+        const maxRaw = Math.max(1, MAX_RAW_BY_STAT[s.key] || 1);
+        normalized[s.key] = Math.max(0, Math.min(100, Math.round((raw[s.key] / maxRaw) * 100)));
+      });
+
+      const totalScore = Math.max(
+        0,
+        Math.min(
+          100,
+          Math.round((normalized.plan + normalized.exec + normalized.focus + normalized.ctrl) / 4)
+        )
+      );
+
+      const tier = RESULT_TIERS.find((t) => totalScore >= t.min && totalScore <= t.max) || RESULT_TIERS[3];
+
+      // 가장 낮은 스탯 찾기 (동점일 경우 STAT_META 순서)
+      let weakestStat = STAT_META[0];
+      STAT_META.forEach((s) => {
+        if (normalized[s.key] < normalized[weakestStat.key]) {
+          weakestStat = s;
+        }
+      });
+
+      // 미션 3개 구성
+      pickedMissions.sort((a, b) => b.priority - a.priority);
+      const finalMissions = pickedMissions.slice(0, 3);
+      if (finalMissions.length < 3) {
+        const sortedByWeak = [...STAT_META].sort((a, b) => normalized[a.key] - normalized[b.key]);
+        for (const s of sortedByWeak) {
+          if (finalMissions.length >= 3) break;
+          const fb = FALLBACK_MISSIONS[s.key];
+          finalMissions.push({
+            id: `FB_${s.key}`,
+            title: fb.title,
+            desc: fb.desc,
+            reason: fb.reason
           });
+        }
+      }
 
-          actionsEl.appendChild(editBtn);
-          actionsEl.appendChild(delBtn);
-          footerEl.appendChild(dateEl);
-          footerEl.appendChild(actionsEl);
+      // 이전 기록 비교 문구 생성
+      const prev = store.lastResult;
+      let compareText = '첫 번째 방학 진단 기록이에요! 다음 도전부터 점수·스탯 변화를 비교해드려요.';
+      if (prev && typeof prev.totalScore === 'number') {
+        const diff = totalScore - prev.totalScore;
+        const sign = diff > 0 ? `+${diff}점 상승! 📈` : diff < 0 ? `${diff}점 하락 📉` : '동일 점수 유지! ⚖️';
+        compareText = `이전 기록(${prev.totalScore}점) 대비 ${sign}`;
+      }
 
-          item.appendChild(headerEl);
-          item.appendChild(highlightBox);
-          item.appendChild(footerEl);
-          memoListEl.appendChild(item);
+      store.attemptsCount = (store.attemptsCount || 0) + 1;
+      store.lastResult = {
+        totalScore,
+        tierId: tier.id,
+        normalized,
+        savedAt: new Date().toISOString()
+      };
+      saveStore(store);
+      renderLevelWidget();
 
-          CodeMirror(highlightBox, {
-            value: data.content || "",
-            mode: LANGUAGE_MODE_MAP[memoLang],
-            theme: memoTheme,
-            readOnly: true,
-            lineNumbers: true,
-            lineWrapping: true
-          });
+      lastResultData = {
+        tier,
+        totalScore,
+        normalized,
+        weakestStatKey: weakestStat.key,
+        finalMissions,
+        compareText
+      };
+
+      document.getElementById('screen-question').classList.add('hidden');
+      document.getElementById('screen-result').classList.remove('hidden');
+
+      const resCard = document.getElementById('result-card');
+      resCard.style.borderColor = tier.border;
+
+      const pill = document.getElementById('res-tier-pill');
+      pill.textContent = `${tier.rangeText} · 최종 결과 분석 (16문항)`;
+      pill.style.background = tier.pillBg;
+      pill.style.color = tier.pillColor;
+
+      document.getElementById('res-emoji').textContent = tier.emoji;
+      document.getElementById('res-title').textContent = tier.title;
+      document.getElementById('res-score').textContent = totalScore;
+      document.getElementById('res-compare').textContent = compareText;
+      document.getElementById('res-desc').textContent = tier.desc;
+
+      // 4가지 스탯 바
+      const statsWrap = document.getElementById('res-stats');
+      statsWrap.innerHTML = STAT_META.map(
+        (s) => `
+        <div>
+          <div class="stat-row-top">
+            <span>${s.label}</span>
+            <span>${normalized[s.key]}%</span>
+          </div>
+          <div class="stat-bar-bg">
+            <div class="stat-bar-fill" data-pct="${normalized[s.key]}" style="background:${s.color};"></div>
+          </div>
+        </div>
+      `
+      ).join('');
+
+      requestAnimationFrame(() => {
+        statsWrap.querySelectorAll('.stat-bar-fill').forEach((el) => {
+          el.style.width = `${el.dataset.pct}%`;
+        });
+      });
+
+      // 약점 진단 + 1주일 미니 루틴
+      const routineInfo = WEAKNESS_ROUTINES[weakestStat.key];
+      document.getElementById('res-weakness').innerHTML = `
+        <h3>
+          <span>🩺</span>
+          <span>가장 먼저 챙길 약점: ${routineInfo.label} (${normalized[weakestStat.key]}%)</span>
+        </h3>
+        <p class="weakness-summary">${routineInfo.tip}</p>
+        <div class="routine-grid">
+          ${routineInfo.days
+            .map(
+              (d) => `
+            <div class="routine-day">
+              <strong>${d.day}</strong>${d.task}
+            </div>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+
+      renderMissionsChecklist(finalMissions);
+      renderAnswerSummary();
+      updateSummaryCardText();
+
+      if (tier.confetti) {
+        launchConfetti();
+      }
+    }
+
+    function renderMissionsChecklist(missions) {
+      const container = document.getElementById('res-missions');
+      const doneCount = missions.filter((m) => Boolean(store.completedMissions[m.id])).length;
+      document.getElementById('mission-progress-pill').textContent = `완료 ${doneCount} / ${missions.length}`;
+
+      container.innerHTML = missions
+        .map((m, idx) => {
+          const checked = Boolean(store.completedMissions[m.id]);
+          return `
+            <div class="mission-item ${checked ? 'done' : ''}">
+              <input
+                type="checkbox"
+                class="mission-check"
+                id="mission-cb-${idx}"
+                ${checked ? 'checked' : ''}
+                onchange="toggleMission('${m.id}', this.checked)"
+              />
+              <label for="mission-cb-${idx}" class="mission-content" style="cursor:pointer; flex:1;">
+                <strong>${idx + 1}. ${m.title}</strong>
+                <span>${m.desc}</span>
+                <span class="mission-reason">💡 추천 이유: ${m.reason}</span>
+              </label>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleMission(missionId, isChecked) {
+      store.completedMissions[missionId] = Boolean(isChecked);
+      saveStore(store);
+      renderLevelWidget();
+      if (lastResultData && Array.isArray(lastResultData.finalMissions)) {
+        renderMissionsChecklist(lastResultData.finalMissions);
+        updateSummaryCardText();
+      }
+      showToast(isChecked ? '✅ 미션을 완료했어요! (+20 XP)' : '미션 체크를 해제했어요.');
+    }
+
+    function renderAnswerSummary() {
+      const tagColors = {
+        A: 'background:#DCFCE7; color:#15803D;',
+        B: 'background:#FEF3C7; color:#B45309;',
+        C: 'background:#FFE4E6; color:#BE123C;'
+      };
+
+      document.getElementById('res-summary-list').innerHTML = answers
+        .map((choiceIdx, qIdx) => {
+          const q = QUESTIONS[qIdx];
+          const ch = q.choices[choiceIdx];
+          return `
+            <div class="summary-item">
+              <span class="summary-choice-tag" style="${tagColors[ch.key] || ''}">${q.id}·${ch.key}</span>
+              <div>
+                <strong style="color:#334155;">${q.category}:</strong>
+                <span style="color:#1E293B; font-weight:700;">${ch.label}</span>
+                <span class="summary-gain"> [${ch.scoreText}]</span>
+                <span class="summary-reason">${ch.reason}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function buildSummaryText() {
+      if (!lastResultData) return '';
+      const { tier, totalScore, normalized, finalMissions, weakestStatKey } = lastResultData;
+      const weakLabel = WEAKNESS_ROUTINES[weakestStatKey]?.label || '계획력';
+      const doneCount = finalMissions.filter((m) => Boolean(store.completedMissions[m.id])).length;
+
+      return [
+        '[방학 자기주도 학습 로드맵 · 16문항 진단]',
+        `나의 결과: ${tier.emoji} ${tier.title} (${totalScore}/100점)`,
+        `능력치: 계획력 ${normalized.plan}% | 실행력 ${normalized.exec}% | 집중력 ${normalized.focus}% | 자기조절력 ${normalized.ctrl}%`,
+        `집중 처방 영역: ${weakLabel} (1주일 미니 루틴 진행 중)`,
+        `오늘의 미션 (${doneCount}/${finalMissions.length} 완료):`,
+        ...finalMissions.map((m, i) => `${store.completedMissions[m.id] ? '☑' : '☐'} ${i + 1}. ${m.title}`)
+      ].join('\n');
+    }
+
+    function updateSummaryCardText() {
+      const el = document.getElementById('res-summary-card-text');
+      if (el) {
+        el.textContent = buildSummaryText();
+      }
+    }
+
+    function copyResult() {
+      const text = buildSummaryText();
+      if (!text) return;
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast('✅ 결과 문구가 클립보드에 복사되었어요!'))
+          .catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('✅ 결과 문구가 클립보드에 복사되었어요!');
+      } catch (err) {
+        showToast('복사에 실패했어요. 요약 카드를 직접 선택해 복사해 주세요.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function printResult() {
+      window.print();
+    }
+
+    // =========================================================
+    // 6. 뽀모도로 타이머 (25분 집중 / 5분 휴식 + Web Audio 알림음)
+    // =========================================================
+    const TIMER_DURATIONS = {
+      focus: 25 * 60,
+      break: 5 * 60
+    };
+    let timerMode = 'focus';
+    let remainingSeconds = TIMER_DURATIONS.focus;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timer-display').textContent = formatTime(remainingSeconds);
+      document.getElementById('timer-toggle-btn').textContent = isTimerRunning ? '⏸ 일시정지' : '▶ 시작';
+      document.getElementById('timer-mode-focus').classList.toggle('active', timerMode === 'focus');
+      document.getElementById('timer-mode-break').classList.toggle('active', timerMode === 'break');
+    }
+
+    function setTimerMode(mode) {
+      if (!TIMER_DURATIONS[mode]) return;
+      stopTimerInterval();
+      isTimerRunning = false;
+      timerMode = mode;
+      remainingSeconds = TIMER_DURATIONS[mode];
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (isTimerRunning) {
+        stopTimerInterval();
+        isTimerRunning = false;
+        updateTimerUI();
+        return;
+      }
+
+      isTimerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerUI();
+        } else {
+          stopTimerInterval();
+          isTimerRunning = false;
+          playChime();
+          if (timerMode === 'focus') {
+            showToast('⏰ 25분 집중 완료! 5분 휴식 모드로 전환해요.');
+            timerMode = 'break';
+            remainingSeconds = TIMER_DURATIONS.break;
+          } else {
+            showToast('🌿 5분 휴식 끝! 다시 25분 집중할 시간이에요.');
+            timerMode = 'focus';
+            remainingSeconds = TIMER_DURATIONS.focus;
+          }
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      stopTimerInterval();
+      isTimerRunning = false;
+      remainingSeconds = TIMER_DURATIONS[timerMode];
+      updateTimerUI();
+    }
+
+    function stopTimerInterval() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          const startAt = ctx.currentTime + idx * 0.16;
+          gain.gain.setValueAtTime(0.001, startAt);
+          gain.gain.exponentialRampToValueAtTime(0.14, startAt + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startAt);
+          osc.stop(startAt + 0.48);
         });
       } catch (err) {
-        memoListEl.innerHTML = `<p class="empty" style="color:#dc2626;">불러오기 오류: ${err.message}</p>`;
+        // 오디오 차단 환경 무시
       }
     }
 
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        authSection.classList.add("hidden");
-        memoSection.classList.remove("hidden");
-        currentUserIdEl.textContent = extractIdFromEmail(user.email);
-        setMemoMessage("");
-        setTimeout(() => editor.refresh(), 50);
-        await loadMemos(user.uid);
+    // =========================================================
+    // 7. 전체 로드맵 보기 & 상세 모달
+    // =========================================================
+    function renderRoadmap() {
+      const note = document.getElementById('map-status-note');
+      if (isCompleted && lastResultData) {
+        note.innerHTML = `✨ 내 결과: <strong style="color:#2563EB;">${lastResultData.tier.emoji} ${lastResultData.tier.title} (${lastResultData.totalScore}점)</strong> · 카드 클릭 시 상세 보기`;
       } else {
-        memoSection.classList.add("hidden");
-        authSection.classList.remove("hidden");
-        usernameInput.value = "";
-        passwordInput.value = "";
+        note.textContent = `총 ${QUESTIONS.length}문항 로드맵 · 카드를 클릭하면 상세와 추천 미션을 볼 수 있어요!`;
+      }
+
+      const grid = document.getElementById('flow-grid');
+      grid.innerHTML = QUESTIONS.map((q, qIdx) => {
+        const userPickedIdx = answers[qIdx];
+        const isHighlighted = isCompleted && userPickedIdx !== undefined;
+        return `
+          <div
+            class="flow-node ${isHighlighted ? 'highlight-node' : ''}"
+            style="background:${q.bg}; border-color:${q.border};"
+            onclick="openRoadmapModal(${qIdx})"
+          >
+            <div class="flow-node-head">
+              <div class="flow-node-title-wrap">
+                <span class="flow-step-tag">${q.id}</span>
+                <span class="flow-node-title">${q.emoji} ${q.category}</span>
+              </div>
+              <span class="flow-detail-hint">상세 ↗</span>
+            </div>
+            <p class="flow-q-text">${q.text}</p>
+            <div class="flow-branches">
+              ${q.choices
+                .map((c, cIdx) => {
+                  const picked = isCompleted && userPickedIdx === cIdx;
+                  return `
+                    <div class="flow-branch ${picked ? 'picked' : ''}">
+                      <span class="branch-label"><strong>${c.key}.</strong> ${c.label}</span>
+                      <span class="branch-score">${c.scoreText}</span>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const tiersEl = document.getElementById('roadmap-tiers');
+      tiersEl.innerHTML = RESULT_TIERS.map((t) => {
+        const isActive = isCompleted && lastResultData && lastResultData.tier.id === t.id;
+        return `
+          <div class="tier-mini-card ${isActive ? 'active-tier' : ''}">
+            <div class="emoji">${t.emoji}</div>
+            <div class="range">${t.rangeText}</div>
+            <div class="name">${t.title}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openRoadmapModal(qIdx) {
+      const q = QUESTIONS[qIdx];
+      if (!q) return;
+      const pickedIdx = isCompleted ? answers[qIdx] : undefined;
+
+      document.getElementById('modal-title').textContent = `${q.id} · ${q.emoji} ${q.category}`;
+      document.getElementById('modal-body').innerHTML = `
+        <p style="font-size:15px; font-weight:800; color:#1E293B; margin:0 0 14px; line-height:1.45;">${q.text}</p>
+        ${q.choices
+          .map((c, idx) => {
+            const isPicked = pickedIdx === idx;
+            return `
+              <div class="modal-branch-card" style="${isPicked ? 'background:#FEF9C3; border-color:#EAB308;' : ''}">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                  <strong style="font-size:13.5px; color:#1E293B;">${c.key}. ${c.label} ${isPicked ? '(내 선택)' : ''}</strong>
+                  <span class="branch-score">${c.scoreText}</span>
+                </div>
+                <p style="margin:0 0 6px; font-size:12.5px; color:#475569; line-height:1.45;">${c.reason}</p>
+                ${
+                  c.mission
+                    ? `<div style="font-size:12px; font-weight:700; color:#92400E; background:#FFFBEB; padding:7px 10px; border-radius:10px;">
+                        🔥 추천 미션: ${c.mission.title} — ${c.mission.desc}
+                      </div>`
+                    : `<div style="font-size:12px; font-weight:700; color:#15803D;">✨ 좋은 습관이 자리 잡은 선택지예요!</div>`
+                }
+              </div>
+            `;
+          })
+          .join('')}
+      `;
+
+      document.getElementById('roadmap-modal').classList.remove('hidden');
+    }
+
+    function closeRoadmapModal() {
+      document.getElementById('roadmap-modal').classList.add('hidden');
+    }
+
+    document.getElementById('roadmap-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'roadmap-modal') {
+        closeRoadmapModal();
       }
     });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    // =========================================================
+    // 8. 축하 컨페티 캔버스 효과 (창 크기 변경 대응)
+    // =========================================================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function syncConfettiCanvasSize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', syncConfettiCanvasSize);
+
+    function launchConfetti() {
+      syncConfettiCanvasSize();
+      const colors = ['#3B82F6', '#10B981', '#F59E0B', '#F97316', '#EC4899', '#8B5CF6'];
+      particles = Array.from({ length: 100 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        r: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: -2.2 + Math.random() * 4.4,
+        vy: 3 + Math.random() * 4.2,
+        tilt: Math.random() * 10,
+        tiltSpeed: 0.08 + Math.random() * 0.1
+      }));
+      if (animId) cancelAnimationFrame(animId);
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = 0;
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.tilt += p.tiltSpeed;
+        if (p.y < canvas.height + 24) alive++;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.tilt);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.65);
+        ctx.restore();
+      });
+      if (alive > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    // 초기 로드
+    syncConfettiCanvasSize();
+    renderLevelWidget();
+    updateTimerUI();
+    renderRoadmap();
   </script>
 </body>
 </html>
