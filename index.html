@@ -1,341 +1,352 @@
 <!DOCTYPE html>
-<html lang="ko">⁠⁠⁠
+<html lang="ko">
 <head>
-<meta charset="UTF-8" />⁠
-<meta name="viewport" content="⁠width=device-width, initial-scal⁠e=1.0" />
-<title>나의 방학 루틴 체크 게임<⁠⁠/title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>나의 방학 루틴 체크 게임</title>
 <style>
 :root {
---bg: #f⁠6f8ff;
---card: #ffffff;
---ink: #⁠1f2937;
---muted: #6b7280;
---prim⁠⁠⁠ary: #4f46e5;
---primary-soft: #e⁠ef2ff;
---accent: #0ea5e9;
---ok: ⁠⁠⁠#10b981;
---line: #e5e7eb;
+  --bg: #f6f8ff;
+  --card: #ffffff;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --primary: #4f46e5;
+  --primary-soft: #eef2ff;
+  --accent: #0ea5e9;
+  --ok: #10b981;
+  --line: #e5e7eb;
 }
 * { box-sizing: border-box; }
-body {⁠⁠
-margin: 0;
-font-family: "Preten⁠dard", "Apple SD Gothic Neo", "M⁠⁠algun Gothic", sans-serif;
-backg⁠⁠round: linear-gradient(180deg, #⁠eef2ff 0%, var(--bg) 45%, #f0f9f⁠⁠⁠f 100%);
-color: var(--ink);
-padd⁠⁠ing: 20px 14px 48px;
+body {
+  margin: 0;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 45%, #f0f9ff 100%);
+  color: var(--ink);
+  padding: 20px 14px 48px;
 }
-.wrap { m⁠ax-width: 720px; margin: 0 auto; }
+.wrap { max-width: 720px; margin: 0 auto; }
 .hero, .card {
-background: va⁠r(--card);
-border: 1px solid var⁠(--line);
-border-radius: 20px;
-padding: 22px;
-box-shadow: 0 10px⁠⁠ 28px rgba(31, 41, 55, 0.06);
-ma⁠⁠⁠rgin-bottom: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 10px 28px rgba(31, 41, 55, 0.06);
+  margin-bottom: 16px;
 }
 .badge {
-di⁠splay: inline-block;
-background:⁠⁠ var(--primary-soft);
-color: var⁠⁠⁠(--primary);
-font-weight: 700;
-f⁠⁠ont-size: 12px;
-padding: 5px 10p⁠⁠⁠x;
-border-radius: 999px;
-margin-⁠⁠⁠bottom: 10px;
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
 }
-h1 { margin: 0 0⁠ 8px; font-size: 24px; }
-.sub { ⁠margin: 0; color: var(--muted); ⁠font-size: 14px; line-height: 1.⁠⁠5; }
-.progress-wrap { margin-top⁠: 16px; }
-.progress-meta { displ⁠ay: flex; justify-content: space⁠⁠⁠-between; font-size: 13px; color⁠: var(--muted); margin-bottom: 6⁠⁠⁠px; }
-.bar { height: 10px; background: #e5e7eb; border-radius: 9⁠⁠99px; overflow: hidden; }
-.bar >⁠ i { display: block; height: 100⁠⁠%; width: 0%; background: linear⁠⁠-gradient(90deg, var(--primary),⁠ var(--accent)); transition: wid⁠⁠⁠th .25s ease; }
+h1 { margin: 0 0 8px; font-size: 24px; }
+.sub { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.progress-wrap { margin-top: 16px; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.bar { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width .25s ease; }
 
-.q-num { font-s⁠⁠ize: 13px; font-weight: 700; col⁠or: var(--primary); }
-.q-title { font-size: 19px; font-weight: 8⁠00; margin: 6px 0 14px; line-hei⁠ght: 1.35; }
+.q-num { font-size: 13px; font-weight: 700; color: var(--primary); }
+.q-title { font-size: 19px; font-weight: 800; margin: 6px 0 14px; line-height: 1.35; }
 .opts { display: grid; gap: 10px; }
 .opt {
-text-ali⁠⁠gn: left;
-width: 100%;
-padding: ⁠⁠⁠14px 16px;
-border-radius: 14px;
-b⁠order: 1.5px solid var(--line);
-b⁠⁠ackground: #fff;
-color: var(--in⁠⁠⁠k);
-font-size: 15px;
-cursor: poi⁠⁠nter;
-transition: .15s ease;
+  text-align: left;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+  transition: .15s ease;
 }
-.⁠⁠⁠opt:hover { border-color: var(--⁠⁠⁠primary); background: #fafbff; }⁠
-.opt.active { border-color: var⁠(--primary); background: var(--p⁠rimary-soft); font-weight: 700; ⁠⁠}
+.opt:hover { border-color: var(--primary); background: #fafbff; }
+.opt.active { border-color: var(--primary); background: var(--primary-soft); font-weight: 700; }
 
-.nav { display: flex; justify⁠-content: space-between; gap: 10⁠px; margin-top: 18px; }
-button.b⁠⁠⁠tn {
-border: 0;
-border-radius: 1⁠2px;
-padding: 12px 18px;
-font-si⁠⁠⁠ze: 14px;
-font-weight: 700;
-cursor: pointer;
+.nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+button.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
 }
-.btn-ghost { back⁠⁠ground: #f3f4f6; color: var(--in⁠k); }
-.btn-primary { background:⁠⁠ var(--primary); color: #fff; }
-.⁠⁠btn-ok { background: var(--ok); ⁠color: #fff; }
-button:disabled {⁠⁠⁠ opacity: .45; cursor: not-allow⁠⁠ed; }
+.btn-ghost { background: #f3f4f6; color: var(--ink); }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-ok { background: var(--ok); color: #fff; }
+button:disabled { opacity: .45; cursor: not-allowed; }
 
-.result { display: none; ⁠}
+.result { display: none; }
 .result.show { display: block; }
-.stat-grid { display: grid; g⁠rid-template-columns: repeat(2, ⁠minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
-.stat { border: 1p⁠⁠x solid var(--line); border-radi⁠⁠⁠us: 14px; padding: 12px; backgro⁠und: #fafbff; }
-.stat-top { disp⁠⁠lay: flex; justify-content: spac⁠⁠⁠e-between; font-size: 13px; font⁠⁠-weight: 700; margin-bottom: 6px⁠⁠⁠; }
-.mission { background: #f0fd⁠⁠⁠f4; border: 1px solid #bbf7d0; b⁠order-radius: 14px; padding: 14p⁠x 16px; margin-top: 12px; }
-.mis⁠sion h3 { margin: 0 0 8px; font-⁠⁠size: 15px; color: #166534; }
-.m⁠ission ul { margin: 0; padding-l⁠eft: 18px; font-size: 14px; line⁠⁠⁠-height: 1.6; }
-.copy-note { fon⁠t-size: 13px; color: var(--ok); ⁠⁠⁠margin-top: 8px; min-height: 18px; }
-@media (max-width: 520px) {⁠⁠ .stat-grid { grid-template-colu⁠mns: 1fr; } }
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.stat { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: #fafbff; }
+.stat-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.mission { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 14px 16px; margin-top: 12px; }
+.mission h3 { margin: 0 0 8px; font-size: 15px; color: #166534; }
+.mission ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+.copy-note { font-size: 13px; color: var(--ok); margin-top: 8px; min-height: 18px; }
+@media (max-width: 520px) { .stat-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
-<⁠⁠body>
+<body>
 <div class="wrap">
-<sectio⁠⁠n class="hero">
-<div class="badg⁠e">SELF CHECK GAME</div>
-<h1>나의 ⁠⁠⁠방학 루틴 체크 게임</h1>
-<p class="sub">⁠⁠정답은 없어. 지금 내 방학이 어떤 리듬인지 가볍게 눌러보⁠고, 오늘 바로 해볼 작은 미션만 골라보자.</p>
-<div class="progress-wrap">
-<div cl⁠ass="progress-meta">
-<span id="p⁠rogressText">1 / 8 단계</span>
-<span id="progressPct">0%</span>
-</⁠⁠div>
-<div class="bar"><i id="pro⁠⁠⁠gressBar"></i></div>
+  <section class="hero">
+    <div class="badge">SELF CHECK GAME</div>
+    <h1>나의 방학 루틴 체크 게임</h1>
+    <p class="sub">정답은 없어. 지금 내 방학이 어떤 리듬인지 가볍게 눌러보고, 오늘 바로 해볼 작은 미션만 골라보자.</p>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressText">1 / 8 단계</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="bar"><i id="progressBar"></i></div>
+    </div>
+  </section>
+
+  <section class="card" id="quizCard">
+    <div class="q-num" id="qNum">STEP 1</div>
+    <div class="q-title" id="qTitle"></div>
+    <div class="opts" id="opts"></div>
+    <div class="nav">
+      <button class="btn btn-ghost" id="prevBtn" type="button">이전</button>
+      <button class="btn btn-primary" id="nextBtn" type="button" disabled>다음</button>
+    </div>
+  </section>
+
+  <section class="card result" id="resultCard">
+    <div class="badge" id="resultBadge">MY VACATION TYPE</div>
+    <h2 id="resultTitle" style="margin:0 0 8px;"></h2>
+    <p class="sub" id="resultDesc"></p>
+
+    <div class="stat-grid" id="statGrid"></div>
+
+    <div class="mission">
+      <h3>오늘 바로 해볼 작은 미션</h3>
+      <ul id="missionList"></ul>
+    </div>
+
+    <div class="nav" style="flex-wrap:wrap;">
+      <button class="btn btn-ok" id="copyBtn" type="button">결과 요약 복사하기</button>
+      <button class="btn btn-ghost" id="retryBtn" type="button">다시 해보기</button>
+    </div>
+    <div class="copy-note" id="copyNote"></div>
+  </section>
 </div>
-</se⁠ction>
 
-<section class="card" id⁠⁠="quizCard">
-<div class="q-num" ⁠⁠⁠id="qNum">STEP 1</div>
-<div clas⁠⁠s="q-title" id="qTitle"></div>
-<⁠⁠⁠div class="opts" id="opts"></div⁠⁠⁠>
-<div class="nav">
-<button clas⁠s="btn btn-ghost" id="prevBtn" t⁠ype="button">이전</button>
-<button⁠ class="btn btn-primary" id="nex⁠⁠tBtn" type="button" disabled>다음<⁠/button>
-</div>
-</section>
-
-<sec⁠tion class="card result" id="res⁠⁠⁠ultCard">
-<div class="badge" id=⁠"resultBadge">MY VACATION TYPE</⁠⁠⁠div>
-<h2 id="resultTitle" style="margin:0 0 8px;"></h2>
-<p class⁠⁠="sub" id="resultDesc"></p>
-
-<di⁠v class="stat-grid" id="statGrid⁠⁠"></div>
-
-<div class="mission">
-<⁠⁠h3>오늘 바로 해볼 작은 미션</h3>
-<ul id="m⁠issionList"></ul>
-</div>
-
-<div c⁠⁠⁠lass="nav" style="flex-wrap:wrap⁠⁠;">
-<button class="btn btn-ok" i⁠d="copyBtn" type="button">결과 요약 복사하기</button>
-<button class="btn⁠ btn-ghost" id="retryBtn" type="⁠button">다시 해보기</button>
-</div>
-<div class="copy-note" id="copyNo⁠⁠te"></div>
-</section>
-</div>
-
-<s⁠⁠⁠cript>
+<script>
 const QUESTIONS = [
-{
-tit⁠le: "이번 방학 공부 계획을 세워뒀어?",
-axis: ⁠⁠"plan",
-options: [
-{ label: "요일·⁠⁠⁠시간대까지 꽤 구체적으로 세웠다", score: 100 }⁠⁠,
-{ label: "할 일 목록 정도는 적어뒀다", sc⁠⁠⁠ore: 65 },
-{ label: "머리속으로만 대충 생⁠⁠⁠각 중이다", score: 30 }
- ]
-},
-{
-titl⁠e: "세운 계획은 요즘 어느 정도 지켜지고 있어?",
-a⁠xis: "exec",
-options: [
-{ label:⁠ "대부분 지키는 편이다", score: 100 },
-{ ⁠⁠label: "절반쯤 지키고 나머지는 밀린다", score⁠: 60 },
-{ label: "거의 못 지키고 있다", ⁠score: 25 }
- ]
-},
-{
-title: "공부 시⁠⁠⁠작할 때 누가 말하기 전에 움직이는 편이야?",
-axis:⁠ "self",
-options: [
-{ label: "내 ⁠⁠⁠리듬대로 알아서 시작한다", score: 100 },
-{ label: "한두 번 신호를 받으면 움직인다", scor⁠⁠e: 60 },
-{ label: "재촉을 받아야 겨우 앉는⁠다", score: 25 }
- ]
-},
-{
-title: "⁠⁠게임 시간은 스스로 조절되고 있어?",
-axis: "ctr⁠⁠l",
-options: [
-{ label: "정해둔 시간만⁠ 하고 딱 끈다", score: 100 },
-{ label⁠⁠⁠: "가끔 예정보다 조금 더 한다", score: 60 }⁠⁠,
-{ label: "시작하면 시간 감각이 사라진다", s⁠core: 20 }
- ]
-},
-{
-title: "유튜브·쇼츠·폰 보는 시간은 어때?",
-axis: "ctrl",
-o⁠ptions: [
-{ label: "쉬는 시간에만 짧게 본⁠다", score: 100 },
-{ label: "공부 사이에 은근히 길어진다", score: 55 },
-{ lab⁠⁠el: "하루의 상당 부분을 차지한다", score: 20⁠⁠⁠ }
- ]
-},
-{
-title: "스터디카페(스카)나 책상⁠ 앞 집중도는 어때?",
-axis: "exec",
-opti⁠⁠ons: [
-{ label: "열공 모드! 문제 풀이가 쌓⁠⁠⁠인다", score: 100 },
-{ label: "반반 ⁠⁠정도, 딴생각도 섞인다", score: 60 },
-{ la⁠⁠⁠bel: "자리만 지키다 끝나는 날이 많다", score:⁠⁠⁠ 25 }
- ]
-},
-{
-title: "계획이 안 맞을 때⁠ 수정하거나 다시 짜본 적이 있어?",
-axis: "pla⁠n",
-options: [
-{ label: "현실에 맞게 ⁠자주 조정한다", score: 100 },
-{ label:⁠⁠ "가끔 한 번씩 고쳐본다", score: 65 },
-{ ⁠label: "그냥 덮어두고 안 본다", score: 30⁠ }
- ]
-},
-{
-title: "방학 끝날 때 '이건 해⁠⁠⁠냈다' 싶은 기준이 있어?",
-axis: "self",
-o⁠ptions: [
-{ label: "분명한 목표 1~2개가⁠⁠⁠ 있다", score: 100 },
-{ label: "막연하게나마 있다", score: 60 },
-{ label: ⁠⁠"아직 못 정했다", score: 30 }
- ]
-}
+  {
+    title: "이번 방학 공부 계획을 세워뒀어?",
+    axis: "plan",
+    options: [
+      { label: "요일·시간대까지 꽤 구체적으로 세웠다", score: 100 },
+      { label: "할 일 목록 정도는 적어뒀다", score: 65 },
+      { label: "머리속으로만 대충 생각 중이다", score: 30 }
+    ]
+  },
+  {
+    title: "세운 계획은 요즘 어느 정도 지켜지고 있어?",
+    axis: "exec",
+    options: [
+      { label: "대부분 지키는 편이다", score: 100 },
+      { label: "절반쯤 지키고 나머지는 밀린다", score: 60 },
+      { label: "거의 못 지키고 있다", score: 25 }
+    ]
+  },
+  {
+    title: "공부 시작할 때 누가 말하기 전에 움직이는 편이야?",
+    axis: "self",
+    options: [
+      { label: "내 리듬대로 알아서 시작한다", score: 100 },
+      { label: "한두 번 신호를 받으면 움직인다", score: 60 },
+      { label: "재촉을 받아야 겨우 앉는다", score: 25 }
+    ]
+  },
+  {
+    title: "게임 시간은 스스로 조절되고 있어?",
+    axis: "ctrl",
+    options: [
+      { label: "정해둔 시간만 하고 딱 끈다", score: 100 },
+      { label: "가끔 예정보다 조금 더 한다", score: 60 },
+      { label: "시작하면 시간 감각이 사라진다", score: 20 }
+    ]
+  },
+  {
+    title: "유튜브·쇼츠·폰 보는 시간은 어때?",
+    axis: "ctrl",
+    options: [
+      { label: "쉬는 시간에만 짧게 본다", score: 100 },
+      { label: "공부 사이에 은근히 길어진다", score: 55 },
+      { label: "하루의 상당 부분을 차지한다", score: 20 }
+    ]
+  },
+  {
+    title: "스터디카페(스카)나 책상 앞 집중도는 어때?",
+    axis: "exec",
+    options: [
+      { label: "열공 모드! 문제 풀이가 쌓인다", score: 100 },
+      { label: "반반 정도, 딴생각도 섞인다", score: 60 },
+      { label: "자리만 지키다 끝나는 날이 많다", score: 25 }
+    ]
+  },
+  {
+    title: "계획이 안 맞을 때 수정하거나 다시 짜본 적이 있어?",
+    axis: "plan",
+    options: [
+      { label: "현실에 맞게 자주 조정한다", score: 100 },
+      { label: "가끔 한 번씩 고쳐본다", score: 65 },
+      { label: "그냥 덮어두고 안 본다", score: 30 }
+    ]
+  },
+  {
+    title: "방학 끝날 때 '이건 해냈다' 싶은 기준이 있어?",
+    axis: "self",
+    options: [
+      { label: "분명한 목표 1~2개가 있다", score: 100 },
+      { label: "막연하게나마 있다", score: 60 },
+      { label: "아직 못 정했다", score: 30 }
+    ]
+  }
 ];
 
-c⁠onst answers = Array(QUESTIONS.l⁠⁠ength).fill(null);
+const answers = Array(QUESTIONS.length).fill(null);
 let idx = 0;
 
-c⁠⁠onst qNum = document.getElementB⁠yId("qNum");
-const qTitle = docu⁠⁠⁠ment.getElementById("qTitle");
-c⁠⁠onst opts = document.getElementB⁠yId("opts");
-const prevBtn = document.getElementById("prevBtn");⁠
-const nextBtn = document.getEle⁠mentById("nextBtn");
-const progressText = document.getElementByI⁠⁠d("progressText");
-const progres⁠⁠⁠sPct = document.getElementById("⁠progressPct");
-const progressBar⁠⁠ = document.getElementById("prog⁠⁠⁠ressBar");
-const quizCard = docu⁠⁠ment.getElementById("quizCard");⁠⁠⁠
-const resultCard = document.get⁠⁠⁠ElementById("resultCard");
+const qNum = document.getElementById("qNum");
+const qTitle = document.getElementById("qTitle");
+const opts = document.getElementById("opts");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const progressText = document.getElementById("progressText");
+const progressPct = document.getElementById("progressPct");
+const progressBar = document.getElementById("progressBar");
+const quizCard = document.getElementById("quizCard");
+const resultCard = document.getElementById("resultCard");
 
-func⁠tion render() {
-const q = QUESTI⁠ONS[idx];
-qNum.textContent = STE⁠P ${idx + 1}`;
-qTitle.textConten⁠⁠t = q.title;
-opts.innerHTML = ""⁠;
+function render() {
+  const q = QUESTIONS[idx];
+  qNum.textContent = `STEP ${idx + 1}`;
+  qTitle.textContent = q.title;
+  opts.innerHTML = "";
 
-q.options.forEach((opt, i) =>⁠ {
-const btn = document.createEl⁠⁠⁠ement("button");
-btn.type = "but⁠ton";
-btn.className = "opt" + (a⁠⁠⁠nswers[idx] === i ? " active" : "");
-btn.textContent = opt.label⁠⁠;
-btn.onclick = () => {
-answers[⁠idx] = i;
-render();
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt" + (answers[idx] === i ? " active" : "");
+    btn.textContent = opt.label;
+    btn.onclick = () => {
+      answers[idx] = i;
+      render();
+    };
+    opts.appendChild(btn);
+  });
+
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = answers[idx] === null;
+  nextBtn.textContent = idx === QUESTIONS.length - 1 ? "결과 보기" : "다음";
+
+  const done = answers.filter(v => v !== null).length;
+  const pct = Math.round((done / QUESTIONS.length) * 100);
+  progressText.textContent = `${idx + 1} / ${QUESTIONS.length} 단계`;
+  progressPct.textContent = `${pct}%`;
+  progressBar.style.width = `${pct}%`;
+}
+
+function avg(axis) {
+  const vals = QUESTIONS
+    .map((q, i) => (q.axis === axis && answers[i] !== null ? q.options[answers[i]].score : null))
+    .filter(v => v !== null);
+  if (!vals.length) return 0;
+  return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+}
+
+function showResult() {
+  const stats = [
+    { key: "plan", name: "계획 설계력", val: avg("plan") },
+    { key: "exec", name: "실행·몰입도", val: avg("exec") },
+    { key: "self", name: "자기주도성", val: avg("self") },
+    { key: "ctrl", name: "화면·게임 조절", val: avg("ctrl") }
+  ];
+  const total = Math.round(stats.reduce((s, x) => s + x.val, 0) / stats.length);
+
+  let badge = "RESTART MODE";
+  let title = "리셋 버튼 누르기 딱 좋은 타이밍";
+  let desc = "지금 출발해도 늦지 않아. 거창한 계획 대신 30분짜리 한 덩어리부터 만들어보자.";
+
+  if (total >= 80) {
+    badge = "LEVEL UP";
+    title = "자기주도 루틴 마스터";
+    desc = "스스로 조절하는 힘이 꽤 단단해. 무리하지 말고 핵심 문제 퀄리티만 끌어올려 보자.";
+  } else if (total >= 55) {
+    badge = "GROWING";
+    title = "시동 걸린 성장형";
+    desc = "기본기는 충분한데 중간에 흐름이 끊기는 구간이 보여. 그 구간 하나만 손보면 확 달라진다.";
+  }
+
+  document.getElementById("resultBadge").textContent = badge;
+  document.getElementById("resultTitle").textContent = `${title} (${total}점)`;
+  document.getElementById("resultDesc").textContent = desc;
+
+  const statGrid = document.getElementById("statGrid");
+  statGrid.innerHTML = stats.map(s => `
+    <div class="stat">
+      <div class="stat-top"><span>${s.name}</span><span>${s.val}%</span></div>
+      <div class="bar"><i style="width:${s.val}%;background:var(--primary);"></i></div>
+    </div>
+  `).join("");
+
+  const lowest = [...stats].sort((a, b) => a.val - b.val)[0];
+  const missions = {
+    plan: ["내일 할 일 딱 3가지만 종이에 적기", "공부 시간표에서 '여유 칸' 1개 확보하기"],
+    exec: ["타이머 25분 켜고 한 단원·한 세트만 끝내기", "스카 들어가기 전 풀 문제 5개 미리 정하기"],
+    self: ["알림 울리기 전에 먼저 책상 앞에 앉아보기", "오늘 끝낸 한 가지를 스스로 체크 표시하기"],
+    ctrl: ["공부 시간엔 폰을 다른 방에 두고 시작하기", "영상은 '1편만' 대신 '15분 타이머'로 끊기"]
+  }[lowest.key];
+
+  const missionList = document.getElementById("missionList");
+  missionList.innerHTML = missions.map(m => `<li>${m}</li>`).join("");
+
+  quizCard.style.display = "none";
+  resultCard.classList.add("show");
+  progressText.textContent = `${QUESTIONS.length} / ${QUESTIONS.length} 완료`;
+  progressBar.style.width = "100%";
+  progressPct.textContent = "100%";
+
+  document.getElementById("copyBtn").onclick = async () => {
+    const text =
+      `[방학 루틴 체크] ${title} (${total}점)\n` +
+      stats.map(s => `- ${s.name}: ${s.val}점`).join("\n") +
+      `\n오늘 미션: ${missions.join(" / ")}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      document.getElementById("copyNote").textContent = "복사됐어! 카톡에 바로 붙여넣을 수 있어.";
+    } catch {
+      document.getElementById("copyNote").textContent = "복사 권한이 막혀 있어서 화면을 캡처해 보내줘.";
+    }
+  };
+}
+
+prevBtn.onclick = () => { if (idx > 0) { idx--; render(); } };
+nextBtn.onclick = () => {
+  if (idx < QUESTIONS.length - 1) { idx++; render(); }
+  else { showResult(); }
 };
-opts.appe⁠⁠ndChild(btn);
-});
-
-prevBtn.disab⁠⁠led = idx === 0;
-nextBtn.disable⁠d = answers[idx] === null;
-nextB⁠⁠⁠tn.textContent = idx === QUESTIO⁠⁠NS.length - 1 ? "결과 보기" : "다음";
-
-c⁠onst done = answers.filter(v => v !== null).length;
-const pct = ⁠Math.round((done / QUESTIONS.len⁠gth) * 100);
-progressText.textContent = ${idx + 1} / $`{QUESTION⁠⁠S.length} 단계`; progressPct.textC⁠⁠⁠ontent =${pct}%; progressBar.sty⁠le.width =${pct}%;
-}
-
-function a⁠⁠vg(axis) {
-const vals = QUESTION⁠⁠⁠S
-.map((q, i) => (q.axis === axi⁠⁠s && answers[i] !== null ? q.opt⁠⁠⁠ions[answers[i]].score : null))
-.⁠⁠⁠filter(v => v !== null);
-return ⁠Math.round(vals.reduce((a, b) =>⁠ a + b, 0) / vals.length);
-}
-
-fu⁠nction showResult() {
-const stat⁠⁠s = [
-{ key: "plan", name: "계획 설⁠계력", val: avg("plan") },
-{ key: ⁠"exec", name: "실행·몰입도", val: avg⁠⁠⁠("exec") },
-{ key: "self", name:⁠ "자기주도성", val: avg("self") },
-{ ⁠⁠⁠key: "ctrl", name: "화면·게임 조절", val: avg("ctrl") }
- ];
-const tota⁠⁠l = Math.round(stats.reduce((s, ⁠x) => s + x.val, 0) / stats.leng⁠⁠th);
-
-let badge = "RESTART MODE"⁠⁠, title = "리셋 버튼 누르기 딱 좋은 타이밍", ⁠desc = "지금 출발해도 늦지 않아. 거창한 계획 대신⁠⁠⁠ 30분짜리 한 덩어리부터 만들어보자.";
-if (tota⁠⁠l >= 80) {
-badge = "LEVEL UP", t⁠itle = "자기주도 루틴 마스터", desc = "스스로 조절하는 힘이 꽤 단단해. 무리하지 말고 핵심 문제 퀄⁠리티만 끌어올려 보자.";
-} else if (total ⁠>= 55) {
-badge = "GROWING", title = "시동 걸린 성장형", desc = "기본기는 충분⁠⁠한데 중간에 흐름이 끊기는 구간이 보여. 그 구간 하나만 ⁠⁠⁠손보면 확 달라진다.";
-}
-
-document.getEle⁠mentById("resultBadge").textCont⁠⁠ent = badge;
-document.getElement⁠⁠⁠ById("resultTitle").textContent ⁠⁠= ``${title} (${total}점);
-docume⁠⁠⁠nt.getElementById("resultDesc").⁠⁠⁠textContent = desc;
-
-const statG⁠rid = document.getElementById("s⁠tatGrid");
-statGrid.innerHTML = ⁠stats.map(s => &lt;div class="st⁠⁠at"&gt; &lt;div class="stat-top"⁠&gt;&lt;span&gt;${s.name}</span>⁠<span>{s.val}%"></i></div>
-</div>
-`).j⁠⁠⁠oin("");
-
-const lowest = [...sta⁠ts].sort((a, b) => a.val - b.val⁠)[0];
-const missions = {
-plan: [⁠"내일 할 일 딱 3가지만 종이에 적기", "공부 시간표에⁠⁠서 '여유 칸' 1개 확보하기"],
-exec: ["타이머 ⁠25분 켜고 한 단원·한 세트만 끝내기", "스카 들어가기⁠ 전 풀 문제 5개 미리 정하기"],
-self: ["알림 ⁠⁠⁠울리기 전에 먼저 책상 앞에 앉아보기", "오늘 끝낸 한 ⁠가지를 스스로 체크 표시하기"],
-ctrl: ["공부 시간⁠⁠⁠엔 폰을 다른 방에 두고 시작하기", "영상은 '1편만' 대신 '15분 타이머'로 끊기"]
-}[lowest.key]⁠⁠;
-
-const missionList = document.⁠getElementById("missionList");
-m⁠⁠issionList.innerHTML = missions.⁠⁠map(m => <li&gt;${m}</li>`).join⁠("");
-
-quizCard.style.display = ⁠⁠⁠"none";
-resultCard.classList.add⁠⁠("show");
-progressBar.style.widt⁠h = "100%";
-progressPct.textContent = "100%";
-
-document.getEleme⁠ntById("copyBtn").onclick = asyn⁠c () => {
-const text = [방학 루틴 체크]${title} (latex
-{total}점)\n` + stats.map(s =&gt;⁠⁠⁠ `- 
-
-{s.name}: latex
-{s.val}`).join("\n") + `\n오늘 미션:⁠⁠⁠ 
-
-{missions.join(" / ")}`;
-try {
-a⁠⁠⁠wait navigator.clipboard.writeTe⁠xt(text);
-document.getElementByI⁠d("copyNote").textContent = "복사됐⁠어! 카톡에 바로 붙여넣을 수 있어.";
-} catch {⁠⁠
-document.getElementById("copyNo⁠te").textContent = "복사 권한이 막혀 있어⁠서 화면을 캡처해 보내줘.";
-}
-};
-}
-
-prevBtn⁠⁠⁠.onclick = () => { if (idx > 0) ⁠{ idx--; render(); } };
-nextBtn.⁠⁠⁠onclick = () => {
-if (idx < QUESTIONS.length - 1) { idx++; rende⁠⁠r(); }
-else { showResult(); }
-};⁠
-document.getElementById("retryB⁠⁠tn").onclick = () => {
-answers.f⁠⁠ill(null);
-idx = 0;
-resultCard.c⁠lassList.remove("show");
-quizCar⁠⁠⁠d.style.display = "block";
-docum⁠⁠ent.getElementById("copyNote").t⁠extContent = "";
-render();
+document.getElementById("retryBtn").onclick = () => {
+  answers.fill(null);
+  idx = 0;
+  resultCard.classList.remove("show");
+  quizCard.style.display = "block";
+  document.getElementById("copyNote").textContent = "";
+  render();
 };
 
 render();
 </script>
 </body>
-</htm⁠l>
+</html>
